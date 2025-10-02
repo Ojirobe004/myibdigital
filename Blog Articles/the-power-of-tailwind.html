@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Power of Tailwind CSS - Your Name Blog</title>
+    <meta name="description" content="A blog post exploring the benefits of using Tailwind CSS for web development, focusing on speed, design, and consistency.">
+    
+    <!-- Favicon Placeholder -->
+    <link rel="icon" href="../Images/favicon.ico" type="image/x-icon">
+    
+    <!-- Include Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Use the 'Poppins' font from Google Fonts for a more unique feel -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Define custom styles and fallback fonts */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F5F5F5;
+            color: #1A2C3D;
+        }
+        
+        /* Custom CSS variables for a cleaner approach (Navy/Teal Theme) */
+        :root {
+            --color-primary: #1A2C3D; /* Dark Navy/Primary Text */
+            --color-accent: #00A896;  /* Teal/Accent */
+            --color-secondary: #7B8591; /* Gray/Secondary Text */
+            --color-background: #F5F5F5; /* Light Gray Background */
+        }
+        
+        /* Utility classes using CSS variables */
+        .text-accent { color: var(--color-accent); }
+        .bg-accent { background-color: var(--color-accent); }
+        .bg-primary { background-color: var(--color-primary); }
+        .text-secondary { color: var(--color-secondary); }
+        .bg-background { background-color: var(--color-background); }
+        .hover\:bg-accent-dark:hover { background-color: #00897A; }
+
+        /* A readable font size for paragraphs and line height, with proper spacing */
+        .prose p {
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 1.5rem; /* Added spacing between paragraphs */
+        }
+        
+        /* Adjust spacing for headings on all screen sizes */
+        .prose h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .prose h3 {
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Ensure links within the table of contents have a hover effect */
+        #toc a:hover {
+            color: var(--color-accent); /* Use CSS variable for consistency */
+        }
+        
+        /* Ensure lists have proper spacing and bullet points */
+        .prose ul, .prose ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Sticky Table of Contents */
+        .sticky-toc {
+            top: 1rem;
+            height: fit-content;
+        }
+
+        /* Styles for the hamburger menu */
+        .hamburger {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 24px;
+            width: 30px;
+            transition: transform 0.3s ease-in-out;
+            z-index: 50; /* Ensure hamburger is above mobile menu when active */
+        }
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            border-radius: 9999px;
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Styles for the mobile menu overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 40;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        .mobile-menu a {
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-primary overflow-x-hidden">
+
+    <!-- Header & Navigation -->
+    <header class="bg-primary text-white py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 flex justify-between items-center">
+            <!-- Logo with responsive image classes (Placeholder applied) -->
+            <a href="index.html" class="z-50 text-white font-bold text-2xl">
+                <img src="../Images/header logo.png" alt="IB Digital Logo" class="h-10 w-auto md:h-12" loading="lazy">
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex">
+                <ul class="flex space-x-6 text-white font-medium">
+                    <li><a href="../index.html" class="hover:text-accent transition-colors duration-200">Home</a></li>
+                    <li><a href="../about.html" class="hover:text-accent transition-colors duration-200">About Me</a></li>
+                    <li><a href="../portfolio.html" class="hover:text-accent transition-colors duration-200">Portfolio</a></li>
+                    <li><a href="../services.html" class="hover:text-accent transition-colors duration-200">Services</a></li>
+                    <li><a href="../blog.html" class="text-accent hover:text-accent transition-colors duration-200">Blog</a></li>
+                    <li><a href="../contact.html" class="hover:text-accent transition-colors duration-200">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Hamburger Menu -->
+            <div id="hamburger" class="md:hidden z-50">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <nav id="mobile-menu" class="mobile-menu">
+        <ul class="text-center">
+            <li><a href="../index.html" class="block hover:text-accent-dark transition-colors duration-200">Home</a></li>
+            <li><a href="../about.html" class="block hover:text-accent-dark transition-colors duration-200">About Me</a></li>
+            <li><a href="../portfolio.html" class="block hover:text-accent-dark transition-colors duration-200">Portfolio</a></li>
+            <li><a href="../services.html" class="block hover:text-accent-dark transition-colors duration-200">Services</a></li>
+            <li><a href="../blog.html" class="block hover:text-accent-dark transition-colors duration-200">Blog</a></li>
+            <li><a href="../contact.html" class="block hover:text-accent-dark transition-colors duration-200">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Blog Article Section -->
+    <article class="max-w-5xl mx-auto px-4 sm:px-8 py-16">
+        
+        <!-- Article Header -->
+        <header class="text-center mb-12">
+            <span class="text-accent uppercase text-sm font-semibold tracking-wide">Web Development</span>
+            <h1 class="text-4xl md:text-5xl font-bold mt-2 leading-tight">The Power of Tailwind CSS: How It Changes Web Development</h1>
+            <div class="flex items-center justify-center mt-4 text-secondary text-sm">
+                <span>By Your Name</span>
+                <span class="mx-2">•</span>
+                <span>October 26, 2025</span>
+                <span class="mx-2">•</span>
+                <span>7 min read</span>
+            </div>
+        </header>
+        
+        <!-- Hero Image (Placeholder applied) -->
+        <figure class="mb-12 rounded-3xl overflow-hidden shadow-2xl">
+            <img src="../Images/twind-utility.png" alt="A stylized abstract image representing the efficiency of Tailwind CSS." class="w-full h-auto object-cover" loading="lazy">
+        </figure>
+
+        <!-- Main Article Content - Using a readable prose container -->
+        <div class="flex flex-col md:flex-row-reverse md:gap-x-12">
+            
+            <!-- Table of Contents for Desktop -->
+            <aside class="w-full md:w-1/4 mb-8 md:mb-0 hidden md:block">
+                <nav class="sticky-toc bg-white p-6 rounded-2xl shadow-lg border border-gray-200">
+                    <h4 class="font-bold text-lg mb-4">Table of Contents</h4>
+                    <ul class="space-y-2 text-sm text-gray-600" id="toc">
+                        <!-- TOC will be dynamically generated by JS -->
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Article Body -->
+            <div class="prose w-full md:w-3/4 max-w-none">
+                <p class="text-lg">
+                    In the fast-paced world of web development, efficiency and speed are more critical than ever. Developers are constantly looking for tools that can streamline their workflow and help them build stunning, modern websites faster. Enter <strong>Tailwind CSS</strong>, a utility-first CSS framework that has completely changed how many of us think about styling web applications.
+                </p>
+
+                <h2 id="what-is-tailwind-css" class="font-bold text-3xl">What is Tailwind CSS?</h2>
+                <p>
+                    Unlike traditional frameworks like Bootstrap or Foundation, which provide pre-designed components like buttons and cards, Tailwind gives you a set of low-level utility classes. These classes let you build custom designs directly in your HTML. Need to add padding? Use <code>p-4</code>. Want a flexbox container? Use <code>flex</code>. It’s like having an entire design system at your fingertips without ever leaving your markup.
+                </p>
+
+                <h3 id="the-utility-first-approach" class="font-semibold text-2xl">The Utility-First Approach</h3>
+                <p>
+                    The core philosophy of Tailwind is its "utility-first" approach. This means you compose your styles from a library of small, single-purpose classes. While this might seem verbose at first, it offers immense power and flexibility. You're not restricted to pre-defined component styles; you're free to build any design you can imagine.
+                </p>
+
+                <!-- Example Block with Image and Caption (Placeholder applied) -->
+                <figure class="my-8 rounded-xl overflow-hidden shadow-md">
+                    <img src="../Images/twind-utility.png" alt="An abstract grid of building blocks, symbolizing the composition of components from utility classes." class="w-full h-auto" loading="lazy">
+                    <figcaption class="text-center text-sm text-secondary py-3 px-2">
+                        Tailwind's utility classes act as building blocks for any design.
+                    </figcaption>
+                </figure>
+                
+                <h2 id="benefits-of-using-tailwind" class="font-bold text-3xl">Benefits of Using Tailwind CSS</h2>
+                <p>
+                    The advantages of a utility-first workflow extend far beyond simple styling.
+                </p>
+
+                <ul class="list-disc list-inside">
+                    <li>
+                        <strong class="font-semibold">Faster Development:</strong> You can build custom designs incredibly quickly without writing a single line of custom CSS.
+                    </li>
+                    <li>
+                        <strong class="font-semibold">No Class Naming:</strong> Say goodbye to the endless debates over BEM, SMACSS, or other CSS methodologies.
+                    </li>
+                    <li>
+                        <strong class="font-semibold">Consistency:</strong> By using a predefined set of utility classes, your entire site's design becomes consistent by default.
+                    </li>
+                    <li>
+                        <strong class="font-semibold">Highly Customizable:</strong> If you need to, you can extend or customize every aspect of the framework.
+                    </li>
+                </ul>
+                
+                <!-- Quote Block -->
+                <blockquote class="bg-white p-6 my-8 rounded-2xl border-l-4 border-accent shadow-md italic">
+                    <p class="text-lg text-gray-600">
+                        "The fastest way to build modern websites without ever leaving your HTML."
+                    </p>
+                    <cite class="block mt-4 text-right not-italic text-sm text-gray-500">- Adam Wathan, Creator of Tailwind CSS</cite>
+                </blockquote>
+
+                <h2 id="getting-started" class="font-bold text-3xl">Getting Started is Easy</h2>
+                <p>
+                    One of the best parts about Tailwind is how simple it is to get up and running. A simple CDN link is all you need for basic projects, but for production, you'll want to use a build tool like PostCSS.
+                </p>
+                <!-- Code Block Styling Tweaked for better readability against dark background -->
+                <div class="bg-gray-800 text-gray-200 p-4 rounded-xl my-6 overflow-x-auto shadow-xl">
+                    <pre class="font-mono text-sm whitespace-pre-wrap"><code class="language-html">&lt;!-- This is a simple card built with Tailwind classes --&gt;
+&lt;div class="max-w-sm mx-auto bg-white rounded-xl shadow-lg overflow-hidden md:max-w-2xl"&gt;
+  &lt;div class="md:flex"&gt;
+    &lt;div class="p-8"&gt;
+      &lt;div class="uppercase tracking-wide text-sm text-indigo-500 font-semibold"&gt;Card Title&lt;/div&gt;
+      &lt;p class="mt-2 text-gray-500"&gt;This is a card built entirely with Tailwind utility classes.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+                
+                <h2 id="conclusion" class="font-bold text-3xl">Conclusion</h2>
+                <p>
+                    Tailwind CSS is more than just a styling framework; it's a paradigm shift in how we approach web design. By embracing its utility-first philosophy, developers can build beautiful, custom, and highly performant websites with unprecedented speed. If you haven't given it a try, it's a tool that's definitely worth exploring for your next project.
+                </p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Detailed Footer -->
+    <footer class="bg-primary text-white py-16 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-center sm:text-left">
+            <div class="col-span-1 md:col-span-2 text-center md:text-left">
+                <h3 class="text-2xl font-bold mb-4">IB Digital</h3>
+                <p class="text-sm text-gray-400 max-w-sm mx-auto md:mx-0">
+                    I build powerful, modern websites that help businesses grow and stand out in the digital world.
+                </p>
+            </div>
+            <div class="col-span-1">
+                <h3 class="text-lg font-semibold mb-4">My Services</h3>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="../services.html" class="hover:text-accent hover:underline transition-colors duration-200">Custom Websites</a></li>
+                    <li><a href="../services.html" class="hover:text-accent hover:underline transition-colors duration-200">E-commerce Solutions</a></li>
+                    <li><a href="../services.html" class="hover:text-accent hover:underline transition-colors duration-200">Website Maintenance</a></li>
+                    <li><a href="../services.html" class="hover:text-accent hover:underline transition-colors duration-200">SEO & Consulting</a></li>
+                    <li><a href="../services.html" class="hover:text-accent hover:underline transition-colors duration-200">Mobile-First Design</a></li>
+                </ul>
+            </div>
+            <div class="col-span-1">
+                <h3 class="text-lg font-semibold mb-4">Get in Touch</h3>
+                <p class="text-sm text-gray-400 mb-2">
+                    Ready to start a project? Let's talk.
+                </p>
+                <a href="mailto:ojirobeibrahim@gmail.com" class="text-sm font-semibold text-accent hover:underline">ojirobeibrahim@gmail.com</a>
+                <div class="flex justify-center md:justify-start space-x-6 mt-4">
+                    <a href="https://www.facebook.com/ib.digital.hq" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Facebook Profile"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/official_ibdigital?igsh=bzBsNXdtdXA4Z3hu" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Instagram Profile"><i class="fab fa-instagram"></i></a>
+                    <!-- <a href="https://bsky.app" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Bluesky Profile"><i class="fab fa-bluesky"></i></a> -->
+                    <!-- <a href="https://github.com" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="GitHub Profile"><i class="fab fa-github"></i></a> -->
+                    <a href="www.linkedin.com/in/ojirobe-ibrahim-8572572b0" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-sm text-gray-400 mt-8 border-t border-gray-700 pt-8">
+            <p>&copy; 2025 IB Digital. All rights reserved.</p>
+            <!-- <p><a href="blog.html" class="text-gray-500 hover:underline">Read our blog</a></p> -->
+        </div>
+    </footer>
+
+    <script>
+        // === JavaScript for Mobile Menu & TOC ===
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Toggle mobile menu visibility and hamburger animation
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            // Prevent body from scrolling when mobile menu is open
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Function to generate the Table of Contents dynamically
+        function generateTableOfContents() {
+            const toc = document.getElementById('toc');
+            if (!toc) return;
+
+            // Select all H2 and H3 headings inside the article body
+            const headings = document.querySelectorAll('article .prose h2, article .prose h3');
+            headings.forEach(heading => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                
+                // Use a simplified text for the link and a unique ID
+                // Note: The original code ensures a proper slug-like ID is created if one doesn't exist
+                const text = heading.textContent.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/ /g, '-');
+                const id = heading.id || text;
+                heading.id = id;
+
+                a.href = `#${id}`;
+                a.textContent = heading.textContent;
+                a.classList.add('hover:text-accent', 'transition-colors', 'duration-200', 'block'); // Added 'block' for better click target
+
+                // Indent H3 links for better hierarchy
+                if (heading.tagName === 'H3') {
+                    li.classList.add('ml-4', 'text-sm');
+                }
+
+                li.appendChild(a);
+                toc.appendChild(li);
+            });
+        }
+
+        // Call the function on page load
+        document.addEventListener('DOMContentLoaded', generateTableOfContents);
+    </script>
+</body>
+</html>

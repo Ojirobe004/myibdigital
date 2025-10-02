@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Indie Asset Pipeline: When to Buy, Build, or Use Procedural Magic</title>
+    <meta name="description" content="Indie developers' guide on when to buy, build, or procedurally generate game assets for speed and unique design.">
+    
+    <!-- Favicon Placeholder -->
+    <link rel="icon" href="https://placehold.co/32x32/1A2C3D/00A896?text=IB" type="image/x-icon">
+    
+    <!-- Include Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Use the 'Poppins' font from Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Define custom styles and fallback fonts */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F5F5F5;
+            color: #1A2C3D;
+        }
+        
+        /* Custom CSS variables for a cleaner approach (Navy/Teal Theme) */
+        :root {
+            --color-primary: #1A2C3D; 
+            --color-accent: #00A896;  
+            --color-secondary: #7B8591; 
+            --color-background: #F5F5F5;
+        }
+        
+        .text-accent { color: var(--color-accent); }
+        .bg-accent { background-color: var(--color-accent); }
+        .bg-primary { background-color: var(--color-primary); }
+        .text-secondary { color: var(--color-secondary); }
+        .bg-background { background-color: var(--color-background); }
+        .hover\:bg-accent-dark:hover { background-color: #00897A; }
+
+        /* Mobile Typography Density: Base font size is smaller for high density on small screens */
+        .prose p, .prose ul, .prose ol, .prose table {
+            font-size: 0.9rem; /* Tighter for mobile */
+            line-height: 1.6; 
+            margin-bottom: 1.25rem; /* Reduced vertical rhythm for density */
+        }
+        
+        /* Adjust spacing for headings on mobile */
+        .prose h2 {
+            margin-top: 1.5rem; /* Tighter vertical spacing */
+            margin-bottom: 0.75rem;
+        }
+
+        /* Responsive Utility for Accordion Content */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+        }
+        .accordion-content.open {
+            max-height: 500px; /* Large enough to accommodate content */
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Aspect Ratio Helper (Standard for modern web) */
+        .aspect-video {
+            aspect-ratio: 16 / 9;
+        }
+        
+        /* Sticky Table of Contents */
+        .sticky-toc {
+            top: 1rem;
+            height: fit-content;
+        }
+
+        /* Hamburger Styles */
+        .hamburger {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 24px;
+            width: 30px;
+            transition: transform 0.3s ease-in-out;
+            z-index: 50; 
+        }
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            border-radius: 9999px;
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Fix for duplicate navigation: Mobile Menu Off-Canvas Styling */
+        .mobile-menu {
+            position: fixed;
+            top: 56px; /* Adjust to match header height */
+            left: 0;
+            width: 100%;
+            height: calc(100% - 56px); /* Full height below header */
+            background-color: var(--color-primary); 
+            color: white;
+            transform: translateX(100%); /* Start off-screen to the right */
+            transition: transform 0.3s ease-in-out;
+            z-index: 40; 
+            padding-top: 2rem;
+            overflow-y: auto;
+        }
+        .mobile-menu.active {
+            transform: translateX(0); /* Slide into view */
+        }
+        .mobile-menu ul li a {
+            padding: 1rem 0;
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .mobile-menu ul li:last-child a {
+            border-bottom: none;
+        }
+
+
+        /* Modal specific styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85); /* Slightly darker for focus */
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            /* Full width on mobile with slight margin */
+            width: 90%; 
+            max-width: 480px; /* Tighter than before for mobile focus */
+            transform: scale(0.9);
+            transition: transform 0.3s ease-in-out;
+        }
+        .modal-overlay.open .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="bg-background text-primary overflow-x-hidden text-sm sm:text-base">
+
+    <!-- Header & Navigation -->
+    <header class="bg-primary text-white py-4 sm:py-6 sticky top-0 z-30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="z-50 text-white font-bold text-2xl">
+                <img src="https://placehold.co/120x40/1A2C3D/00A896?text=IB+Digital" alt="IB Digital Logo" class="h-6 sm:h-8 w-auto" loading="lazy">
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex">
+                <ul class="flex space-x-6 text-white font-medium text-sm">
+                    <li><a href="../index.html" class="hover:text-accent transition-colors duration-200">Home</a></li>
+                    <li><a href="../portfolio.html" class="hover:text-accent transition-colors duration-200">Portfolio</a></li>
+                    <li><a href="../blog.html" class="text-accent hover:text-accent transition-colors duration-200">Blog</a></li>
+                    <li><a href="../contact.html" class="hover:text-accent transition-colors duration-200">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Hamburger Menu (Clear Touch Target) -->
+            <button id="hamburger" class="md:hidden z-50 p-2 -mr-2 focus:outline-none" aria-label="Open Menu">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay (Hidden by default using CSS transform: translateX(100%)) -->
+    <nav id="mobile-menu" class="mobile-menu md:hidden">
+        <ul class="text-center">
+            <li><a href="../index.html" class="block hover:text-accent-dark transition-colors duration-200">Home</a></li>
+            <li><a href="../portfolio.html" class="block hover:text-accent-dark transition-colors duration-200">Portfolio</a></li>
+            <li><a href="../blog.html" class="block hover:text-accent-dark transition-colors duration-200">Blog</a></li>
+            <li><a href="../contact.html" class="block hover:text-accent-dark transition-colors duration-200">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Blog Article Section (Mobile density optimized) -->
+    <article class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        
+        <!-- Article Header (Aggressive Mobile Typography Scaling) -->
+        <header class="text-center mb-4 sm:mb-6">
+            <span class="text-accent uppercase text-xs font-semibold tracking-widest">Game Development & Resource Management</span>
+            <!-- H1 scaling: text-3xl for mobile, 5xl for desktop -->
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2 leading-tight">The Indie Asset Pipeline: Buy, Build, or Generate?</h1>
+            <div class="flex items-center justify-center mt-2 text-secondary text-xs">
+                <!-- Text size is aggressively small on mobile to save space -->
+                <span>By Me</span>
+                <span class="mx-2">•</span>
+                <span>Oct 26, 2025</span>
+                <span class="mx-2">•</span>
+                <span>8 min read</span>
+            </div>
+        </header>
+        
+        <!-- Hero Image (Fixed Aspect Ratio for Polish) -->
+        <figure class="mb-6 sm:mb-8 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl sm:shadow-2xl aspect-video bg-primary">
+            <img src="https://placehold.co/1000x400/1A2C3D/00A896?text=ASSET+PIPELINE+DECISIONS" alt="A stylized graphic showing three paths: Buy, Build, and Generate, representing asset pipelines." class="w-full h-full object-cover" loading="lazy">
+        </figure>
+
+        <!-- Main Article Content - Using a readable prose container -->
+        <div class="flex flex-col md:flex-row-reverse md:gap-x-10">
+            
+            <!-- Table of Contents for Desktop (Hidden on Mobile) -->
+            <aside class="w-full md:w-1/4 mb-4 md:mb-0 hidden md:block">
+                <nav class="sticky-toc bg-white p-5 rounded-xl shadow-lg border border-gray-200">
+                    <h4 class="font-bold text-base mb-3 text-primary">Table of Contents</h4>
+                    <ul class="space-y-1 text-gray-600 text-sm" id="toc">
+                    
+                    </ul>
+                </nav>
+            </aside>
+
+            <div class="prose w-full md:w-3/4 max-w-none">
+                
+                <h2 id="indie-devs-biggest-secret-shame" class="font-bold text-xl md:text-3xl text-primary">Indie Devs’ Biggest Secret Shame</h2>
+                <p>
+                    Every aspiring indie developer stares at the Unity or Unreal Asset Store and feels a mix of hope and dread. Hope for speed and budget control, dread of being called an "asset flip." We all know that art takes forever, but doesn’t relying on pre-made content instantly make your game look… generic?
+                </p>
+                <p>
+                    I’ve spent time interviewing developers and analyzing games that successfully used store assets versus those that made every single blade of grass. The truth is, the difference between an **Asset Flip** and a **Smart Developer** isn't what assets they use, but the design philosophy behind their choice.
+                </p>
+                
+                <!-- Visual Breaker 1 -->
+                <figure class="my-6 rounded-xl overflow-hidden shadow-lg border border-gray-200 aspect-video">
+                    <img src="https://placehold.co/800x450/34495E/FFFFFF?text=PROTOTYPING+SPEED" alt="Illustration of a fast car labeled 'Prototype' speeding past a slow turtle labeled 'Custom Art'." class="w-full h-full object-cover" loading="lazy">
+                </figure>
+                
+                <p>
+                    I’m here to give you the enthusiast's perspective, grounded in research and dev experience, so you can stop feeling guilty. This **Indie Asset Pipeline** deep dive breaks down the three core workflows that define indie art creation. By the end, you won't just know where game assets come from; you'll understand the decision-making process that leads to a memorable, shippable game.
+                </p>
+
+                <h2 id="kit-workflow" class="font-bold text-xl md:text-3xl text-primary">1. The Kit Workflow: Speed and Strategic Blending</h2>
+                <p>
+                    The Kit Workflow is the use of pre-made, commercially available assets—often referred to as <strong>Asset Kits</strong> (e.g., Synty Studios, Kitbash3D). This is, unequivocally, the fastest path from idea to prototype. The major benefit is a dramatic reduction in the hundreds of hours required for modeling, UV unwrapping, and texturing common environment pieces.
+                </p>
+
+                <h3 id="kitbashing-technique" class="font-semibold text-lg md:text-2xl text-accent">The Kitbashing Technique: How to Avoid the "Generic Look"</h3>
+                <p>
+                    Smart developers treat asset kits like LEGO blocks, not finished sculptures. The goal is to make the assets unrecognizable from their original store listing. This is called **Kitbashing**, and it’s a necessary skill for the modern indie developer:
+                </p>
+                <ul class="list-disc ml-4 space-y-1">
+                    <li>
+                        <strong>Blend:</strong> Mix 2-3 kits from different creators to ensure no single store look dominates.
+                    </li>
+                    <li>
+                        <strong>Modify:</strong> Apply a unified, custom color palette and shader to every piece. Even a simple color shift can drastically change the tone.
+                    </li>
+                    <li>
+                        <strong>Focus Swap:</strong> Use the kit for background clutter (rocks, walls) and reserve your limited custom art budget for the key player interaction points.
+                    </li>
+                </ul>
+                <p>
+                    This strategy allows for rapid world-building while dedicating resources to core gameplay. You launch faster by buying the foundation, but you still need a unique vision.
+                </p>
+
+                <h2 id="custom-pipeline" class="font-bold text-xl md:text-3xl text-primary">2. The Custom Pipeline: Artistic Integrity and Time Cost</h2>
+                <p>
+                    The Custom Pipeline is the traditional route: building every asset from scratch. This is required when your game relies on a singular, unique art style as its primary marketing hook.
+                </p>
+
+                <!-- Visual Breaker 2 -->
+                <figure class="my-6 rounded-xl overflow-hidden shadow-lg border border-gray-200 aspect-video">
+                    <img src="https://placehold.co/800x450/4B77BE/FFFFFF?text=UNIQUE+ART+VS+TIME" alt="Abstract Venn diagram showing 'Unique Art' overlapping with 'Time'." class="w-full h-full object-cover" loading="lazy">
+                </figure>
+
+                <h3 id="artistic-ownership" class="font-semibold text-lg md:text-2xl text-accent">The Value of "Artistic Ownership"</h3>
+                <p>
+                    When a game is known for its signature visual design—think <em>Cuphead</em> or <em>Gris</em>—the Custom Assets pipeline is a core component of the brand. The custom pipeline is essential for maintaining a high-integrity <strong>indie asset pipeline</strong>.
+                </p>
+
+                <!-- Responsive Table for Custom Asset Value -->
+                <figure class="my-6 rounded-xl overflow-hidden shadow-md bg-white border border-gray-100">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="uppercase text-white bg-accent">
+                            <tr>
+                                <th class="p-2 sm:p-3 font-semibold">Custom Asset Value</th>
+                                <th class="p-2 sm:p-3 font-semibold">Why It Matters</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 text-primary">
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-2 sm:p-3 font-medium">IP Protection</td>
+                                <td class="p-2 sm:p-3">Your characters are 100% unique and legally distinct.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-2 sm:p-3 font-medium">Cohesion</td>
+                                <td class="p-2 sm:p-3">Every asset perfectly matches your game's world, eliminating style clashes.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-2 sm:p-3 font-medium">Marketability</td>
+                                <td class="p-2 sm:p-3">A truly unique look cuts through the noise on Steam.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </figure>
+                
+                <p>
+                    The Enthusiast's Reality: For solo or micro-teams, this is where scope creep and burnout live. The time cost is immense. Many brilliant, custom-made games fail simply because the developer spent years on a beautiful environment and never had time to finish the core game loop.
+                </p>
+
+                <h2 id="procedural-generation" class="font-bold text-xl md:text-3xl text-primary">3. Procedural Generation: The Infinite World (and Cursed Debugging)</h2>
+                <p>
+                    Procedural Generation (<strong>PG</strong>) is the use of algorithms to create content—from endless terrain to random dungeons, weapons, or enemy combinations. It’s the developer’s dream of an infinite world and a guaranteed way to avoid building thousands of environment assets by hand.
+                </p>
+                
+                <!-- Visual Breaker 3 -->
+                <figure class="my-6 rounded-xl overflow-hidden shadow-lg border border-gray-200 aspect-video">
+                    <img src="https://placehold.co/800x450/C0392B/FFFFFF?text=COMPLEX+ALGORITHM" alt="Illustration of a complex algorithm or node network generating a landscape." class="w-full h-full object-cover" loading="lazy">
+                </figure>
+
+                <h3 id="cursed-reality" class="font-semibold text-lg md:text-2xl text-accent">The "Cursed" Reality of Programming Art</h3>
+                <p>
+                    PG is often the most technically complex and time-consuming workflow upfront. You aren't making art; you are writing a program that makes art.
+                </p>
+
+                <ul class="list-disc ml-4 space-y-1">
+                    <li>
+                        <strong>Programming Overhead:</strong> This requires deep programming skill (noise functions, L-systems).
+                    </li>
+                    <li>
+                        <strong>Quality Control:</strong> You must manage the randomness to ensure cohesive quality. Debugging the "art" is the curse of PG.
+                    </li>
+                    <li>
+                        <strong>Art &rarr; Code Barrier:</strong> The developer must first understand the artistic rules and then translate them into perfect, error-free code (e.g., "a medieval house needs a roof pitch between $40$ and $60$ degrees").
+                    </li>
+                </ul>
+                <p>
+                    PG is the choice for games where replayability and massive scale are the central selling points. It replaces the work of an artist with the specialized work of an experienced programmer.
+                </p>
+                
+                <h2 id="faq-optimizing" class="font-bold text-xl md:text-3xl text-primary">FAQ: Optimizing Your Pipeline</h2>
+
+                <!-- START ACCORDION FAQ CONTAINER -->
+                <div id="faqAccordion" class="space-y-4 p-4 sm:p-6 bg-white rounded-2xl shadow-xl border border-gray-100 my-6 sm:my-8">
+                    
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item border-b border-gray-100 last:border-b-0">
+                        <button class="faq-toggle w-full flex justify-between items-center text-left py-3 sm:py-4 font-semibold text-base sm:text-lg text-primary hover:text-accent transition-colors duration-200 group focus:outline-none">
+                            <span class="flex items-start text-accent">
+                                <i class="fas fa-question-circle mr-3 mt-0.5 opacity-75 group-hover:opacity-100 transition-opacity"></i>
+                                Is using free assets an "Asset Flip"?
+                            </span>
+                            <i class="fas fa-chevron-down text-sm transition-transform duration-300 transform group-hover:text-accent"></i>
+                        </button>
+                        <div class="accordion-content px-4">
+                            <p class="text-gray-700 pb-3 text-sm sm:text-base">
+                                No. An <strong>Asset Flip</strong> is a game that relies solely on store assets, has no original gameplay or vision, and is released quickly to make a fast buck. Using purchased assets strategically to accelerate development and focus on gameplay is smart resource management.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item border-b border-gray-100 last:border-b-0">
+                        <button class="faq-toggle w-full flex justify-between items-center text-left py-3 sm:py-4 font-semibold text-base sm:text-lg text-primary hover:text-accent transition-colors duration-200 group focus:outline-none">
+                            <span class="flex items-start text-accent">
+                                <i class="fas fa-question-circle mr-3 mt-0.5 opacity-75 group-hover:opacity-100 transition-opacity"></i>
+                                What is the most important asset to make custom?
+                            </span>
+                            <i class="fas fa-chevron-down text-sm transition-transform duration-300 transform group-hover:text-accent"></i>
+                        </button>
+                        <div class="accordion-content px-4">
+                            <p class="text-gray-700 pb-3 text-sm sm:text-base">
+                                The asset that the player interacts with or sees the most: the <strong>main character/avatar</strong> and the <strong>main weapon/tool</strong>. These are your visual anchors and must reflect your unique intellectual property (<strong>IP</strong>).
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item last:border-b-0">
+                        <button class="faq-toggle w-full flex justify-between items-center text-left py-3 sm:py-4 font-semibold text-base sm:text-lg text-primary hover:text-accent transition-colors duration-200 group focus:outline-none">
+                            <span class="flex items-start text-accent">
+                                <i class="fas fa-question-circle mr-3 mt-0.5 opacity-75 group-hover:opacity-100 transition-opacity"></i>
+                                How do I ensure style consistency when blending assets?
+                            </span>
+                            <i class="fas fa-chevron-down text-sm transition-transform duration-300 transform group-hover:text-accent"></i>
+                        </button>
+                        <div class="accordion-content px-4">
+                            <p class="text-gray-700 pb-3 text-sm sm:text-base">
+                                The key is the <strong>shader and post-processing stack</strong>. Even if the underlying models are different (Kit vs. Custom), applying a unified lighting model, color grade, and material style forces visual cohesion. Start with a strong post-processing setup before importing any assets.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- END ACCORDION FAQ CONTAINER -->
+
+                <h2 id="final-takeaway" class="font-bold text-xl md:text-3xl text-primary">Mastering the Pipeline: Final Takeaway</h2>
+                <p>
+                    The key to a successful <strong>indie asset pipeline</strong> is not purity; it's <strong>blending</strong>. The best developers are smart resource managers who use <strong>Kits</strong> for the background, <strong>Procedural Generation</strong> for scale, and their own precious time for the <strong>Custom Assets</strong> that define the game's soul.
+                </p>
+                <p>
+                    Stop feeling guilty about using the tools available to finish your game. The question isn't "Did they use an asset pack?" but "Did they use it well?"
+                </p>
+                <!-- Content Upgrade Callout -->
+                <div class="bg-accent p-4 sm:p-5 my-6 sm:my-8 rounded-xl text-white shadow-xl text-center">
+                    <p class="font-extrabold text-lg sm:text-xl mb-2">FREE Checklist Download!</p>
+                    <p class="text-sm sm:text-base">
+                        Download my FREE checklist: 7 Things to Look for Before Buying an Asset Kit to ensure visual cohesion!
+                    </p>
+                    <a href="#" id="contentUpgradeLink" class="inline-block mt-4 px-5 py-2.5 bg-primary text-accent rounded-full font-bold hover:bg-gray-700 transition duration-300 text-sm">
+                        Get the Checklist
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+    </article>
+
+    <!-- Content Upgrade Modal -->
+    <div id="contentUpgradeModal" class="modal-overlay">
+        <!-- Tighter Modal Content for mobile focus -->
+        <div class="modal-content bg-white p-6 sm:p-8 rounded-2xl shadow-3xl relative border-4 border-accent">
+            <button id="closeModal" class="absolute top-3 right-3 sm:top-4 sm:right-4 text-primary hover:text-red-500 transition-colors duration-200 text-2xl leading-none focus:outline-none" aria-label="Close Modal">
+                &times;
+            </button>
+            <div id="modalFormContent">
+                <h3 class="text-2xl font-bold text-primary mb-3 text-center">Unlock Your FREE Checklist!</h3>
+                <p class="text-center text-sm text-secondary mb-5">
+                    Stop wasting time and money. Get the <strong>7 Things to Look for Before Buying an Asset Kit</strong>.
+                </p>
+                
+                <form id="leadCaptureForm" class="space-y-4">
+                    <div>
+                        <input 
+                            type="email" 
+                            id="leadEmail" 
+                            name="email" 
+                            placeholder="Your Best Email Address" 
+                            class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-accent focus:ring-accent focus:ring-1 transition duration-200 text-base"
+                            required
+                        >
+                    </div>
+                    <div class="flex items-start">
+                        <input 
+                            type="checkbox" 
+                            id="optInNewsletter" 
+                            name="opt_in_newsletter" 
+                            class="mt-1 w-4 h-4 text-accent bg-gray-100 border-gray-300 rounded focus:ring-accent cursor-pointer"
+                        >
+                        <label for="optInNewsletter" class="ml-3 text-xs text-gray-600 cursor-pointer">
+                            Yes, send me occasional updates and new indie dev tips.
+                        </label>
+                    </div>
+                    <button 
+                        type="submit" 
+                        class="w-full bg-accent text-white font-extrabold text-base py-3 rounded-lg shadow-lg transition duration-300 ease-in-out transform hover:scale-[1.01] hover:bg-accent-dark focus:outline-none focus:ring-4 focus:ring-accent focus:ring-opacity-50"
+                    >
+                        Send Me the Checklist!
+                    </button>
+                </form>
+            </div>
+
+            <!-- Success Message (Initially Hidden) -->
+            <div id="modalSuccessContent" class="hidden text-center p-6 sm:p-8">
+                <i class="fas fa-check-circle text-accent text-6xl mb-4"></i>
+                <h3 class="text-2xl font-bold text-primary mb-3">Check Your Inbox!</h3>
+                <p class="text-base text-gray-600">
+                    Your exclusive checklist is on its way. Please check your spam folder!
+                </p>
+                <button 
+                    id="closeSuccessModal" 
+                    class="mt-6 px-5 py-2.5 bg-primary text-accent font-bold rounded-full hover:opacity-90 transition duration-200"
+                >
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Comments Section (Mobile Density Optimized) -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 mt-8 sm:mt-12">
+        <!-- Scaled down H2 for mobile -->
+        <h2 class="font-extrabold text-xl sm:text-3xl text-primary border-b-4 border-accent pb-2 mb-6">
+            Reader Comments
+        </h2>
+
+        <!-- User ID Display -->
+        <div id="userIdDisplay" class="text-xs text-secondary bg-gray-100 p-2 rounded-lg mb-4 text-center hidden">
+            <!-- Content set by JS -->
+        </div>
+
+        <!-- Comment Input Form (Stylish) -->
+        <div class="bg-white p-5 sm:p-6 rounded-xl shadow-lg mb-8 border border-gray-100">
+            <h3 class="font-semibold text-lg sm:text-xl mb-3 text-accent">Leave a Thought</h3>
+            <form id="commentForm">
+                <textarea 
+                    id="commentInput" 
+                    class="w-full h-20 p-3 text-primary border border-gray-300 rounded-lg focus:ring-4 focus:ring-accent focus:border-accent resize-none transition duration-200 text-sm"
+                    placeholder="Share your thoughts on the Indie Asset Pipeline... (250 chars max). You will comment anonymously." 
+                    maxlength="250"
+                    required
+                ></textarea>
+                <div class="flex justify-end mt-3">
+                    <button 
+                        type="submit" 
+                        class="bg-accent text-white font-bold text-sm py-2 px-5 rounded-full shadow-lg transition duration-300 ease-in-out transform hover:scale-[1.02] hover:bg-accent-dark focus:outline-none focus:ring-4 focus:ring-accent focus:ring-opacity-50"
+                    >
+                        Post Comment <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Existing Comments List (Real-Time) -->
+        <div id="commentsContainer" class="space-y-4">
+            <p class="text-center text-gray-500">Initializing database and loading comments...</p>
+        </div>
+    </section>
+
+    <!-- Detailed Footer (Adjusted vertical padding) -->
+    <footer class="bg-primary text-white py-8 sm:py-10 mt-8 sm:mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-6 text-center sm:text-left text-sm">
+            <div class="col-span-1 md:col-span-2 text-center md:text-left">
+                <h3 class="text-xl font-bold mb-3">IB Digital</h3>
+                <p class="text-xs text-gray-400 max-w-sm mx-auto md:mx-0">
+                    I build powerful, modern websites that help businesses grow and stand out in the digital world.
+                </p>
+            </div>
+            <div class="col-span-1">
+                <h3 class="text-base font-semibold mb-3">My Services</h3>
+                <ul class="space-y-1 text-xs text-gray-400">
+                    <li><a href="../services.html" class="hover:text-accent hover:underline transition-colors duration-200">Custom Websites</a></li>
+                    <li><a href="../services.html" class="hover:text-accent hover:underline transition-colors duration-200">Mobile-First Design</a></li>
+                    <li><a href="../services.html" class="hover:text-accent hover:underline transition-colors duration-200">SEO & Consulting</a></li>
+                </ul>
+            </div>
+            <div class="col-span-1">
+                <h3 class="text-base font-semibold mb-3">Get in Touch</h3>
+                <p class="text-xs text-gray-400 mb-2">
+                    Ready to start a project? Let's talk.
+                </p>
+                <a href="mailto:ojirobeibrahim@gmail.com" class="text-xs font-semibold text-accent hover:underline">ojirobeibrahim@gmail.com</a>
+                <div class="flex justify-center md:justify-start space-x-4 mt-3">
+                    <a href="https://www.instagram.com/official_ibdigital?igsh=bzBsNXdtdXA4Z3hu" class="text-gray-400 hover:text-accent transition-colors duration-200 text-lg" aria-label="Instagram Profile"><i class="fab fa-instagram"></i></a>
+                    <a href="www.linkedin.com/in/ojirobe-ibrahim-8572572b0" class="text-gray-400 hover:text-accent transition-colors duration-200 text-lg" aria-label="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-xs text-gray-400 mt-6 border-t border-gray-700 pt-6">
+            <p>&copy; 2025 IB Digital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        // === Firebase Imports ===
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, query, orderBy, onSnapshot, addDoc, serverTimestamp, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Enable debug logging for Firebase
+        setLogLevel('Debug');
+
+        // === Global Variables (Mandatory Canvas Environment Variables) ===
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-blog-app';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        let db, auth;
+        let currentUserId = null;
+        let currentUserName = "Anonymous User";
+
+        // === Navigation/TOC Logic ===
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function generateTableOfContents() {
+            const toc = document.getElementById('toc');
+            if (!toc) return;
+
+            const headings = document.querySelectorAll('article .prose h2, article .prose h3');
+            toc.innerHTML = '';
+
+            headings.forEach(heading => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                
+                const text = heading.textContent.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/ /g, '-');
+                const id = heading.id || text;
+                heading.id = id;
+
+                a.href = `#${id}`;
+                a.textContent = heading.textContent;
+                a.classList.add('hover:text-accent', 'transition-colors', 'duration-200', 'block', 'p-1', 'rounded'); 
+                
+                if (heading.tagName === 'H2') {
+                    a.classList.add('font-semibold', 'text-primary', 'mt-1');
+                } else if (heading.tagName === 'H3') {
+                    a.classList.add('text-xs', 'text-secondary', 'border-l-2', 'border-gray-300', 'ml-2', 'pl-2');
+                }
+
+                li.appendChild(a);
+                toc.appendChild(li);
+            });
+        }
+        
+        // === Firebase Functions - Authentication & Setup ===
+
+        async function initializeFirebase() {
+            if (Object.keys(firebaseConfig).length === 0) {
+                console.error("Firebase config is missing. Cannot initialize Firestore.");
+                auth = null;
+                db = null;
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    const userIdDisplay = document.getElementById('userIdDisplay');
+                    
+                    if (user) {
+                        currentUserId = user.uid;
+                        currentUserName = `Anon-${user.uid.substring(0, 8)}`;
+                        console.log("User authenticated:", currentUserId);
+                        setupCommentsListener();
+                    } else {
+                        console.log("User signed out or failed to sign in. Using fallback ID.");
+                        currentUserId = crypto.randomUUID(); 
+                        currentUserName = `Anon-Guest`;
+                    }
+                    
+                    if(userIdDisplay) {
+                        userIdDisplay.textContent = `Your Anonymous ID: ${currentUserId}`;
+                        userIdDisplay.classList.remove('hidden');
+                    }
+                });
+            } catch (error) {
+                console.error("Error initializing Firebase or signing in:", error);
+                auth = null;
+                db = null;
+            }
+        }
+
+        // === Firebase Functions - Comments Logic ===
+        
+        function createCommentElement(comment) {
+            const commentDate = comment.timestamp ? new Date(comment.timestamp.seconds * 1000).toLocaleString() : 'Just now';
+            
+            const div = document.createElement('div');
+            div.className = 'bg-white p-4 rounded-xl shadow-md transition duration-300 hover:shadow-lg border border-gray-100';
+            div.innerHTML = `
+                <div class="flex justify-between items-start mb-2">
+                    <p class="font-bold text-primary flex items-center text-sm">
+                        <i class="fas fa-user-circle text-accent mr-2 text-lg"></i>
+                        ${comment.username || 'Unknown User'}
+                    </p>
+                    <span class="text-xs text-secondary">${commentDate}</span>
+                </div>
+                <p class="text-gray-700 whitespace-pre-wrap text-sm">${comment.commentText}</p>
+            `;
+            return div;
+        }
+
+        function setupCommentsListener() {
+            if (!db) return;
+
+            const commentsRef = collection(db, `artifacts/${appId}/public/data/blog_comments`);
+            
+            const q = query(commentsRef, orderBy('timestamp', 'desc'));
+            
+            onSnapshot(q, (snapshot) => {
+                const commentsContainer = document.getElementById('commentsContainer');
+                if (!commentsContainer) return;
+                
+                commentsContainer.innerHTML = ''; 
+                
+                if (snapshot.empty) {
+                    commentsContainer.innerHTML = '<p class="text-secondary text-center py-4">Be the first to leave a comment!</p>';
+                    return;
+                }
+
+                snapshot.forEach(doc => {
+                    const comment = doc.data();
+                    const commentElement = createCommentElement(comment);
+                    commentsContainer.appendChild(commentElement);
+                });
+            }, (error) => {
+                console.error("Error listening to comments:", error);
+                const commentsContainer = document.getElementById('commentsContainer');
+                if(commentsContainer) {
+                    commentsContainer.innerHTML = `<p class="text-red-500 text-center py-4">Failed to load comments. Error: ${error.message}</p>`;
+                }
+            });
+        }
+
+        async function submitComment(event) {
+            event.preventDefault();
+            
+            const commentInput = document.getElementById('commentInput');
+            const commentText = commentInput.value.trim();
+            
+            if (!commentText || !db || !currentUserId) {
+                console.error("Comment text, database, or user ID is missing.");
+                return;
+            }
+            
+            try {
+                const commentsRef = collection(db, `artifacts/${appId}/public/data/blog_comments`);
+                
+                await addDoc(commentsRef, {
+                    userId: currentUserId,
+                    username: currentUserName,
+                    commentText: commentText,
+                    timestamp: serverTimestamp()
+                });
+                
+                commentInput.value = ''; 
+                console.log("Comment successfully submitted.");
+                
+            } catch (error) {
+                console.error("Error submitting comment:", error);
+            }
+        }
+
+        // === Accordion/Dropdown Logic ===
+        function setupAccordion() {
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const button = item.querySelector('.faq-toggle');
+                const content = item.querySelector('.accordion-content');
+                const icon = item.querySelector('.fa-chevron-down');
+
+                // Initial state cleanup
+                content.classList.remove('open');
+                icon.classList.remove('rotate-180');
+
+                button.addEventListener('click', () => {
+                    const isOpen = content.classList.contains('open');
+
+                    // Close all other open items (optional, but good UX)
+                    faqItems.forEach(i => {
+                        const c = i.querySelector('.accordion-content');
+                        const ic = i.querySelector('.fa-chevron-down');
+                        if (c !== content && c.classList.contains('open')) {
+                            c.classList.remove('open');
+                            ic.classList.remove('rotate-180');
+                        }
+                    });
+
+                    // Toggle current item
+                    content.classList.toggle('open');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+        }
+
+
+        // === Modal & Lead Capture Logic (Unchanged from previous version, still good) ===
+        const modal = document.getElementById('contentUpgradeModal');
+        const contentUpgradeLink = document.getElementById('contentUpgradeLink');
+        const closeModalButton = document.getElementById('closeModal');
+        const closeSuccessModalButton = document.getElementById('closeSuccessModal');
+        const leadCaptureForm = document.getElementById('leadCaptureForm');
+        const modalFormContent = document.getElementById('modalFormContent');
+        const modalSuccessContent = document.getElementById('modalSuccessContent');
+
+        function openModal(event) {
+            event.preventDefault();
+            modalFormContent.classList.remove('hidden');
+            modalSuccessContent.classList.add('hidden');
+            modal.classList.add('open');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeContentModal() {
+            modal.classList.remove('open');
+            document.body.classList.remove('overflow-hidden');
+        }
+        
+        async function submitLeadForm(event) {
+            event.preventDefault();
+            
+            const emailInput = document.getElementById('leadEmail');
+            const optInCheckbox = document.getElementById('optInNewsletter');
+
+            const email = emailInput.value.trim();
+            const optedIn = optInCheckbox.checked;
+
+            if (!email || !db) {
+                console.error("Email or database connection is missing.");
+                return;
+            }
+
+            try {
+                const leadsRef = collection(db, `artifacts/${appId}/public/data/leads`);
+                
+                await addDoc(leadsRef, {
+                    email: email,
+                    optIn: optedIn,
+                    source: 'AssetPipelineChecklist',
+                    userId: currentUserId,
+                    timestamp: serverTimestamp()
+                });
+
+                console.log("Lead successfully captured in Firestore.");
+
+                modalFormContent.classList.add('hidden');
+                modalSuccessContent.classList.remove('hidden');
+                
+                leadCaptureForm.reset();
+                
+            } catch (error) {
+                console.error("Error capturing lead:", error);
+            }
+        }
+
+
+        // === Initialization on Load ===
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+            });
+            
+            // Core Features Setup
+            generateTableOfContents();
+            initializeFirebase();
+            setupAccordion(); // NEW: Initialize the accordion functionality
+
+            // Event Listeners
+            const commentForm = document.getElementById('commentForm');
+            if (commentForm) {
+                commentForm.addEventListener('submit', submitComment);
+            }
+
+            if (contentUpgradeLink) {
+                contentUpgradeLink.addEventListener('click', openModal);
+            }
+            if (closeModalButton) {
+                closeModalButton.addEventListener('click', closeContentModal);
+            }
+            if (closeSuccessModalButton) {
+                closeSuccessModalButton.addEventListener('click', closeContentModal);
+            }
+            if (leadCaptureForm) {
+                leadCaptureForm.addEventListener('submit', submitLeadForm);
+            }
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeContentModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

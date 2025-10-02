@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Your Name</title>
+    <!-- Favicon Placeholder -->
+    <link rel="icon" href="https://placehold.co/32x32/1A2C3D/F5F5F5?text=L" type="image/x-icon">
+    <!-- Include Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use the 'Poppins' font from Google Fonts for a more unique feel -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F5F5F5;
+            color: #1A2C3D;
+            overflow-x: hidden; /* Prevent horizontal scrolling */
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .text-accent { color: #00A896; }
+        .bg-accent { background-color: #00A896; }
+        .bg-primary { background-color: #1A2C3D; }
+        .text-secondary { color: #7B8591; }
+        .bg-background { background-color: #F5F5F5; }
+        .hover\:bg-accent-dark:hover { background-color: #00897A; }
+
+        /* Custom styles for the transparent header */
+        .navbar-transparent {
+            background-color: transparent;
+            transition: background-color 0.3s ease-in-out;
+        }
+        .navbar-scrolled {
+            background-color: #1A2C3D;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transform: translateY(0); /* Ensure it's visible when scrolled up */
+        }
+        .navbar-hidden {
+            transform: translateY(-100%);
+        }
+
+        /* Custom styles for the hamburger menu */
+        .hamburger {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 24px;
+            width: 30px;
+            transition: transform 0.3s ease-in-out;
+        }
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            border-radius: 9999px;
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Styles for the mobile menu overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1A2C3D;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 40;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        .mobile-menu a {
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @media (max-width: 768px) {
+        .hidden-on-mobile {
+            display: none;
+        }
+    }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        .slide-up {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideUp 0.8s ease-in-out forwards;
+        }
+        .staggered-slide-in {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            animation: slideInAndScale 0.8s ease-out forwards;
+        }
+        @keyframes slideInAndScale {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .animation-delay-1 { animation-delay: 0.1s; }
+        .animation-delay-2 { animation-delay: 0.2s; }
+        .animation-delay-3 { animation-delay: 0.3s; }
+        .animation-delay-4 { animation-delay: 0.4s; }
+        .animation-delay-5 { animation-delay: 0.5s; }
+        .animation-delay-6 { animation-delay: 0.6s; }
+        .animation-delay-7 { animation-delay: 0.7s; }
+        .animation-delay-8 { animation-delay: 0.8s; }
+        
+        .project-card {
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Styles for the image slideshow */
+        .slideshow-container {
+            position: relative;
+            /* Use padding-top to maintain a fluid aspect ratio */
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .slideshow-item {
+            position: absolute; /* Stack items */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease-in-out;
+            display: flex; /* For centering content inside placeholders */
+            align-items: center;
+            justify-content: center;
+        }
+        .slideshow-item.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .slideshow-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 9999px;
+            background-color: rgba(0, 0, 0, 0.5);
+            transition: background-color 0.2s ease-in-out;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+        .slideshow-nav-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        .slideshow-nav-btn-left { left: 1rem; }
+        .slideshow-nav-btn-right { right: 1rem; }
+        .slideshow-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+        .slideshow-dot {
+            height: 10px;
+            width: 10px;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.5);
+            transition: background-color 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .slideshow-dot.active {
+            background-color: #00A896;
+        }
+
+        /* NEW CLASS FOR SKILL BADGES */
+        .skill-badge {
+            background-color: #E5E7EB; /* A light gray background */
+            color: #1A2C3D; /* The dark primary text color */
+            border-radius: 9999px; /* Tailwind's rounded-full */
+            padding: 0.5rem 1rem; /* Tailwind's px-4 py-2 */
+            font-size: 0.875rem; /* Tailwind's text-sm */
+        }
+        
+        /* Styles for the auto-scrolling logos */
+        @keyframes scrollLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .scrolling-container {
+            display: flex;
+            width: 200%;
+            animation: scrollLeft 15s linear infinite; /* Adjusted time to control speed */
+            will-change: transform; /* Hint to the browser for animation performance */
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .scrolling-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .logo-group {
+            display: flex;
+            flex-shrink: 0;
+            width: 50%;
+            justify-content: space-around;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="bg-background text-primary">
+
+    <!-- Header & Navigation -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 navbar-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-6 flex justify-between items-center">
+            <!-- Logo Placeholder (SVG for better responsiveness) -->
+            <a href="index.html" class="z-50 text-white font-bold text-2xl">
+                <svg width="150" height="40" viewBox="0 0 150 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your Logo">
+                    <rect width="150" height="40" fill="#1A2C3D" rx="8"/>
+                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Poppins, sans-serif" font-size="16" fill="#F5F5F5" font-weight="bold">Your Logo</text>
+                </svg>
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex">
+                <ul class="flex space-x-6 text-white font-medium">
+                    <li><a href="index.html" class="hover:text-accent transition-colors duration-200 hover:underline">Home</a></li>
+                    <li><a href="about.html" class="hover:text-accent transition-colors duration-200 hover:underline">About Me</a></li>
+                    <li><a href="portfolio.html" class="text-accent hover:text-accent transition-colors duration-200 hover:underline">Portfolio</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">Services</a></li>
+                    <li><a href="blog.html" class="hover:text-accent transition-colors duration-200 hover:underline">Blog</a></li>
+                    <li><a href="contact.html" class="hover:text-accent transition-colors duration-200 hover:underline">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Hamburger Menu -->
+            <div id="hamburger" class="md:hidden z-50">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <nav id="mobile-menu" class="mobile-menu">
+        <ul class="text-center">
+            <li><a href="index.html" class="block hover:text-accent-dark transition-colors duration-200">Home</a></li>
+            <li><a href="about.html" class="block hover:text-accent-dark transition-colors duration-200">About Me</a></li>
+            <li><a href="portfolio.html" class="block hover:text-accent-dark transition-colors duration-200">Portfolio</a></li>
+            <li><a href="services.html" class="block hover:text-accent-dark transition-colors duration-200">Services</a></li>
+            <li><a href="blog.html" class="block hover:text-accent-dark transition-colors duration-200">Blog</a></li>
+            <li><a href="contact.html" class="block hover:text-accent-dark transition-colors duration-200">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Section 1: Portfolio Hero (Full Width) -->
+    <section class="text-center py-20 md:py-32 bg-primary text-white shadow-2xl overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight px-4 opacity-0 slide-up animation-delay-1">
+                My Work & Case Studies
+            </h1>
+            <p class="mt-4 text-lg sm:text-xl text-[#F5F5F5] max-w-2xl mx-auto px-4 opacity-0 slide-up animation-delay-2">
+                A selection of my most impactful projects, showcasing my expertise in web development, marketing, and design.
+            </p>
+            <div class="mt-8 opacity-0 fade-in animation-delay-3">
+                <a href="#" class="bg-accent text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">Let's Discuss Your Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Portfolio Projects -->
+    <div class="max-w-7xl mx-auto p-4 sm:p-8">
+        <section class="py-16 overflow-hidden">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 opacity-0 slide-up">Featured Projects</h2>
+            <div class="space-y-16">
+                <!-- Project 1: Shopify Store Development -->
+                <div class="project-card bg-primary text-white p-6 md:p-12 lg:flex lg:items-center lg:space-x-12 staggered-slide-in animation-delay-1 group">
+                    <div class="lg:w-1/2">
+                        <div id="slideshow-1" class="slideshow-container w-full rounded-2xl overflow-hidden shadow-xl mb-6 lg:mb-0">
+                             <!-- Slide 1 -->
+                            <div class="slideshow-item active">
+                                <div class="h-full w-full bg-gray-600 flex items-center justify-center">
+                                    <span class="text-lg font-semibold text-gray-400 text-center">Screenshot 1<br>(Shopify Store)</span>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="slideshow-item">
+                                <div class="h-full w-full bg-gray-600 flex items-center justify-center">
+                                    <span class="text-lg font-semibold text-gray-400 text-center">Screenshot 2<br>(Product Page)</span>
+                                </div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="slideshow-item">
+                                <div class="h-full w-full bg-gray-600 flex items-center justify-center">
+                                    <span class="text-lg font-semibold text-gray-400 text-center">Screenshot 3<br>(Mobile View)</span>
+                                </div>
+                            </div>
+                            <!-- Navigation Buttons -->
+                            <button class="slideshow-nav-btn slideshow-nav-btn-left" onclick="changeSlide('slideshow-1', -1)">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slideshow-nav-btn slideshow-nav-btn-right" onclick="changeSlide('slideshow-1', 1)">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <!-- Dots -->
+                            <div class="slideshow-dots">
+                                <span class="slideshow-dot active" onclick="currentSlide('slideshow-1', 1)"></span>
+                                <span class="slideshow-dot" onclick="currentSlide('slideshow-1', 2)"></span>
+                                <span class="slideshow-dot" onclick="currentSlide('slideshow-1', 3)"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 mt-8 lg:mt-0">
+                        <h3 class="text-3xl font-bold mb-2">Shopify Store for Maginon</h3>
+                        <p class="text-lg text-gray-300 mb-4">My Role: <span class="text-accent font-semibold">Developer</span></p>
+                        <!-- Collapsible content -->
+                        <div class="collapsible-content overflow-hidden transition-all duration-500 max-h-[100px] md:max-h-full">
+                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                As a developer for Maginon's Shopify store, I crafted a robust e-commerce platform for affordable, high-quality digital cameras, camcorders, and electronics. I customized the Shopify theme, optimized performance, integrated SEO, and provided ongoing support. My role ensured a seamless user experience, driving Maginon's mission to deliver superior products online.
+                            </p>
+                            <h4 class="text-xl font-semibold mb-3">Skills & Deliverables</h4>
+                            <ul class="flex flex-wrap gap-2 text-sm">
+                                <li class="skill-badge"><i class="fas fa-search-dollar mr-2"></i>SEO</li>
+                                <li class="skill-badge"><i class="fab fa-google mr-2"></i>Google Ads</li>
+                                <li class="skill-badge"><i class="fab fa-shopify mr-2"></i>Shopify Dev</li>
+                                <li class="skill-badge"><i class="fas fa-magic mr-2"></i>Theme Customization</li>
+                            </ul>
+                        </div>
+                        <!-- Read More button for mobile -->
+                        <button class="text-accent font-semibold mt-4 block md:hidden" onclick="toggleDetails(this)">Read More</button>
+                        <a href="#" class="mt-8 inline-block bg-accent text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">Explore More</a>
+                    </div>
+                </div>
+
+                <!-- Project 2: Twitter/X NFT Account Management -->
+                <div class="project-card bg-primary text-white p-6 md:p-12 lg:flex lg:flex-row-reverse lg:items-center lg:space-x-12 staggered-slide-in animation-delay-2 group">
+                    <div class="lg:w-1/2">
+                        <div id="slideshow-2" class="slideshow-container w-full rounded-2xl overflow-hidden shadow-xl mb-6 lg:mb-0">
+                            <!-- Slide 1 -->
+                            <div class="slideshow-item active">
+                                <div class="h-full w-full bg-gray-600 flex items-center justify-center">
+                                    <span class="text-lg font-semibold text-gray-400 text-center">Screenshot 2<br>(Analytics Dashboard)</span>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="slideshow-item">
+                                <div class="h-full w-full bg-gray-600 flex items-center justify-center">
+                                    <span class="text-lg font-semibold text-gray-400 text-center">Screenshot 2<br>(Analytics Dashboard)</span>
+                                </div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="slideshow-item">
+                                <div class="h-full w-full bg-gray-600 flex items-center justify-center">
+                                    <span class="text-lg font-semibold text-gray-400 text-center">Screenshot 3<br>(Top-Performing Post)</span>
+                                </div>
+                            </div>
+                            <!-- Navigation Buttons -->
+                            <button class="slideshow-nav-btn slideshow-nav-btn-left" onclick="changeSlide('slideshow-2', -1)">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slideshow-nav-btn slideshow-nav-btn-right" onclick="changeSlide('slideshow-2', 1)">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <!-- Dots -->
+                            <div class="slideshow-dots">
+                                <span class="slideshow-dot active" onclick="currentSlide('slideshow-2', 1)"></span>
+                                <span class="slideshow-dot" onclick="currentSlide('slideshow-2', 2)"></span>
+                                <span class="slideshow-dot" onclick="currentSlide('slideshow-2', 3)"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 mt-8 lg:mt-0 lg:pr-12">
+                        <h3 class="text-3xl font-bold mb-2">Twitter/X Account Management for Panmu NFT</h3>
+                        <p class="text-lg text-gray-300 mb-4">My Role: <span class="text-accent font-semibold">Account Manager</span></p>
+                        <!-- Collapsible content -->
+                        <div class="collapsible-content overflow-hidden transition-all duration-500 max-h-[100px] md:max-h-full">
+                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                I took up the role of managing and growing the @Panmudanft account by creating and posting engaging content regularly. My focus was on increasing followership, targeted reach, and engagement levels. I developed a content strategy that included creating visually appealing posts, informative captions, and using relevant hashtags to enhance discoverability. Additionally, I monitored analytics to optimize posting times and content types, ensuring maximum interaction with the audience.
+                            </p>
+                            <h4 class="text-xl font-semibold mb-3">Skills & Deliverables</h4>
+                            <ul class="flex flex-wrap gap-2 text-sm">
+                                <li class="skill-badge"><i class="fas fa-users-cog mr-2"></i>Social Media Mgt</li>
+                                <li class="skill-badge"><i class="fas fa-comments mr-2"></i>Community Mgt</li>
+                                <li class="skill-badge"><i class="fas fa-image mr-2"></i>Content Creation</li>
+                                <li class="skill-badge"><i class="fab fa-twitter mr-2"></i>Twitter/X Strategy</li>
+                            </ul>
+                        </div>
+                        <!-- Read More button for mobile -->
+                        <button class="text-accent font-semibold mt-4 block md:hidden" onclick="toggleDetails(this)">Read More</button>
+                        <a href="#" class="mt-8 inline-block bg-accent text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">Explore More</a>
+                    </div>
+                </div>
+
+                <!-- Project 3: Indie Game Promotion for Exosky -->
+                <div class="project-card bg-primary text-white p-6 md:p-12 lg:flex lg:items-center lg:space-x-12 staggered-slide-in animation-delay-3 group">
+                    <div class="lg:w-1/2">
+                        <div id="slideshow-3" class="slideshow-container w-full rounded-2xl overflow-hidden shadow-xl mb-6 lg:mb-0">
+                            <!-- Slide 1 -->
+                            <div class="slideshow-item active">
+                                <div class="h-full w-full bg-gray-600 flex items-center justify-center">
+                                    <span class="text-lg font-semibold text-gray-400 text-center">Screenshot 1<br>(Game Trailer)</span>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="slideshow-item">
+                                <div class="h-full w-full bg-gray-600 flex items-center justify-center">
+                                    <span class="text-lg font-semibold text-gray-400 text-center">Screenshot 2<br>(Press Kit View)</span>
+                                </div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="slideshow-item">
+                                <div class="h-full w-full bg-gray-600 flex items-center justify-center">
+                                    <span class="text-lg font-semibold text-gray-400 text-center">Screenshot 3<br>(Steam Page)</span>
+                                </div>
+                            </div>
+                            <!-- Navigation Buttons -->
+                            <button class="slideshow-nav-btn slideshow-nav-btn-left" onclick="changeSlide('slideshow-3', -1)">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slideshow-nav-btn slideshow-nav-btn-right" onclick="changeSlide('slideshow-3', 1)">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <!-- Dots -->
+                            <div class="slideshow-dots">
+                                <span class="slideshow-dot active" onclick="currentSlide('slideshow-3', 1)"></span>
+                                <span class="slideshow-dot" onclick="currentSlide('slideshow-3', 2)"></span>
+                                <span class="slideshow-dot" onclick="currentSlide('slideshow-3', 3)"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 mt-8 lg:mt-0">
+                        <h3 class="text-3xl font-bold mb-2">Indie Game Promotion for Exosky</h3>
+                        <p class="text-lg text-gray-300 mb-4">My Role: <span class="text-accent font-semibold">Promotions Specialist</span></p>
+                        <!-- Collapsible content -->
+                        <div class="collapsible-content overflow-hidden transition-all duration-500 max-h-[100px] md:max-h-full">
+                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                For the flight simulator game, Exosky, I developed and executed a comprehensive promotion strategy. This involved a multi-faceted approach to generate buzz before and after the game's launch. Key activities included driving wishlist growth on platforms like Steam, creating a professional press kit for media outlets, and producing compelling game trailers to showcase core gameplay and features.
+                            </p>
+                            <h4 class="text-xl font-semibold mb-3">Skills & Deliverables</h4>
+                            <ul class="flex flex-wrap gap-2 text-sm">
+                                <li class="skill-badge"><i class="fas fa-gamepad mr-2"></i>Game Promotion</li>
+                                <li class="skill-badge"><i class="fas fa-gift mr-2"></i>Wishlist Growth</li>
+                                <li class="skill-badge"><i class="fas fa-file-alt mr-2"></i>Press Kit Dev</li>
+                                <li class="skill-badge"><i class="fas fa-video mr-2"></i>Trailer Production</li>
+                            </ul>
+                        </div>
+                        <!-- Read More button for mobile -->
+                        <button class="text-accent font-semibold mt-4 block md:hidden" onclick="toggleDetails(this)">Read More</button>
+                        <a href="#" class="mt-8 inline-block bg-accent text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">Explore More</a>
+                    </div>
+                </div>
+
+                <!-- Project 4: Zee's Delish Rebrand & Website -->
+                <div class="project-card bg-primary text-white p-6 md:p-12 lg:flex lg:flex-row-reverse lg:items-center lg:space-x-12 staggered-slide-in animation-delay-4 group">
+                    <div class="lg:w-1/2">
+                        <div id="slideshow-4" class="slideshow-container w-full rounded-2xl overflow-hidden shadow-xl mb-6 lg:mb-0">
+                            <!-- Slide 1 -->
+                            <div class="slideshow-item active">
+                                <div class="h-full w-full bg-gray-600 flex items-center justify-center">
+                                    <span class="text-lg font-semibold text-gray-400 text-center">Screenshot 1<br>(Homepage)</span>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="slideshow-item">
+                                <div class="h-full w-full bg-gray-600 flex items-center justify-center">
+                                    <span class="text-lg font-semibold text-gray-400 text-center">Screenshot 2<br>(New Logo)</span>
+                                </div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="slideshow-item">
+                                <div class="h-full w-full bg-gray-600 flex items-center justify-center">
+                                    <span class="text-lg font-semibold text-gray-400 text-center">Screenshot 3<br>(Instagram Grid)</span>
+                                </div>
+                            </div>
+                            <!-- Navigation Buttons -->
+                            <button class="slideshow-nav-btn slideshow-nav-btn-left" onclick="changeSlide('slideshow-4', -1)">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slideshow-nav-btn slideshow-nav-btn-right" onclick="changeSlide('slideshow-4', 1)">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <!-- Dots -->
+                            <div class="slideshow-dots">
+                                <span class="slideshow-dot active" onclick="currentSlide('slideshow-4', 1)"></span>
+                                <span class="slideshow-dot" onclick="currentSlide('slideshow-4', 2)"></span>
+                                <span class="slideshow-dot" onclick="currentSlide('slideshow-4', 3)"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 mt-8 lg:mt-0 lg:pr-12">
+                        <h3 class="text-3xl font-bold mb-2">Rebrand & Website for Zee's Delish</h3>
+                        <p class="text-lg text-gray-300 mb-4">My Role: <span class="text-accent font-semibold">Brand & Digital Specialist</span></p>
+                        <!-- Collapsible content -->
+                        <div class="collapsible-content overflow-hidden transition-all duration-500 max-h-[100px] md:max-h-full">
+                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                As a brand and digital specialist, I led the rebrand and digital expansion for Zee's Delish. My responsibilities included content editing and scheduling for the Instagram account, as well as designing a new logo and graphics. I also developed a foundational website, providing the business with a professional and cohesive online presence that attracts new customers and reinforces brand identity.
+                            </p>
+                            <h4 class="text-xl font-semibold mb-3">Skills & Deliverables</h4>
+                            <ul class="flex flex-wrap gap-2 text-sm">
+                                <li class="skill-badge"><i class="fas fa-edit mr-2"></i>Content Editing</li>
+                                <li class="skill-badge"><i class="fas fa-clock mr-2"></i>Scheduling</li>
+                                <li class="skill-badge"><i class="fas fa-palette mr-2"></i>Logo & Graphic Design</li>
+                                <li class="skill-badge"><i class="fas fa-code mr-2"></i>Basic Web Dev</li>
+                            </ul>
+                        </div>
+                        <!-- Read More button for mobile -->
+                        <button class="text-accent font-semibold mt-4 block md:hidden" onclick="toggleDetails(this)">Read More</button>
+                        <a href="#" class="mt-8 inline-block bg-accent text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">Explore More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- NEW SECTION: MY TOOLBOX (Auto-scrolling) -->
+    <div class="bg-primary text-white py-16 hidden-on-mobile">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 overflow-hidden">
+            <h2 class="text-3xl font-bold text-center mb-12 opacity-0 slide-up">My Toolbox</h2>
+            
+            <div class="overflow-hidden">
+               
+                <div class="scrolling-container opacity-0 fade-in animation-delay-1">
+                   
+                    <div class="logo-group">
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-shopify text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">Shopify</span></div>
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-wix text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">Wix</span></div>
+                        <div class="flex flex-col items-center justify-center"><img src="https://placehold.co/80x80/2C3E50/FFFFFF?text=VS+Code" class="h-20 w-20 mb-2" alt="VS Code Logo"><span class="text-sm font-semibold">VS Code</span></div>
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-github text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">GitHub</span></div>
+                        <div class="flex flex-col items-center justify-center"><img src="https://placehold.co/80x80/2C3E50/FFFFFF?text=Tailwind" class="h-20 w-20 mb-2" alt="Tailwind CSS Logo"><span class="text-sm font-semibold">Tailwind</span></div>
+                        <div class="flex flex-col items-center justify-center"><img src="https://placehold.co/80x80/2C3E50/FFFFFF?text=Canva" class="h-20 w-20 mb-2" alt="Canva Logo"><span class="text-sm font-semibold">Canva</span></div>
+                        <div class="flex flex-col items-center justify-center"><img src="https://placehold.co/80x80/2C3E50/FFFFFF?text=Capcut" class="h-20 w-20 mb-2" alt="Capcut Logo"><span class="text-sm font-semibold">Capcut</span></div>
+                        <div class="flex flex-col items-center justify-center"><img src="https://placehold.co/80x80/2C3E50/FFFFFF?text=Semrush" class="h-20 w-20 flex items-center justify-center" alt="Semrush Logo"><span class="text-sm font-semibold">Semrush</span></div>
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-buffer text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">Buffer</span></div>
+                        <div class="flex flex-col items-center justify-center"><img src="https://placehold.co/80x80/2C3E50/FFFFFF?text=Social+Champ" class="h-20 w-20 mb-2" alt="Social Champ Logo"><span class="text-sm font-semibold">Social Champ</span></div>
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-get-response text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">Getresponse</span></div>
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-mailchimp text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">Mailchimp</span></div>
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-trello text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">Trello</span></div>
+                    </div>
+                    <div class="logo-group">
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-shopify text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">Shopify</span></div>
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-wix text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">Wix</span></div>
+                        <div class="flex flex-col items-center justify-center"><img src="https://placehold.co/80x80/2C3E50/FFFFFF?text=VS+Code" class="h-20 w-20 mb-2" alt="VS Code Logo"><span class="text-sm font-semibold">VS Code</span></div>
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-github text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">GitHub</span></div>
+                        <div class="flex flex-col items-center justify-center"><img src="https://placehold.co/80x80/2C3E50/FFFFFF?text=Tailwind" class="h-20 w-20 mb-2" alt="Tailwind CSS Logo"><span class="text-sm font-semibold">Tailwind</span></div>
+                        <div class="flex flex-col items-center justify-center"><img src="https://placehold.co/80x80/2C3E50/FFFFFF?text=Canva" class="h-20 w-20 mb-2" alt="Canva Logo"><span class="text-sm font-semibold">Canva</span></div>
+                        <div class="flex flex-col items-center justify-center"><img src="https://placehold.co/80x80/2C3E50/FFFFFF?text=Capcut" class="h-20 w-20 mb-2" alt="Capcut Logo"><span class="text-sm font-semibold">Capcut</span></div>
+                        <div class="flex flex-col items-center justify-center"><img src="https://placehold.co/80x80/2C3E50/FFFFFF?text=Semrush" class="h-20 w-20 flex items-center justify-center" alt="Semrush Logo"><span class="text-sm font-semibold">Semrush</span></div>
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-buffer text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">Buffer</span></div>
+                        <div class="flex flex-col items-center justify-center"><img src="https://placehold.co/80x80/2C3E50/FFFFFF?text=Social+Champ" class="h-20 w-20 mb-2" alt="Social Champ Logo"><span class="text-sm font-semibold">Social Champ</span></div>
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-get-response text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">Getresponse</span></div>
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-mailchimp text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">Mailchimp</span></div>
+                        <div class="flex flex-col items-center justify-center"><i class="fab fa-trello text-6xl text-white h-20 w-20 flex items-center justify-center"></i><span class="text-sm font-semibold">Trello</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Let's Work Together CTA -->
+    <div class="max-w-7xl mx-auto p-4 sm:p-8">
+        <section class="py-16 overflow-hidden">
+            <div class="max-w-4xl mx-auto bg-primary text-white p-8 rounded-3xl shadow-lg border border-gray-100 text-center transition-transform duration-300 hover:scale-[1.01] hover:shadow-2xl opacity-0 fade-in">
+                <h2 class="text-3xl font-bold mb-4">Ready to Start?</h2>
+                <p class="text-lg text-gray-300 mb-4 leading-relaxed">
+                    I'm excited to help you achieve your goals. Whether you need a new website, a boost to your online store, or help promoting your indie game, let's connect and make it happen.
+                </p>
+                <a href="#" class="inline-block bg-accent text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">Contact Me Now</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Detailed Footer -->
+    <footer class="bg-primary text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-center sm:text-left">
+            <!-- Footer Section 1: Brand & Bio -->
+            <div class="col-span-1 md:col-span-2 text-center md:text-left opacity-0 slide-up">
+                <h3 class="text-2xl font-bold mb-4">Your Name</h3>
+                <p class="text-sm text-gray-400 max-w-sm mx-auto md:mx-0">
+                    I build powerful, modern websites that help businesses grow and stand out in the digital world.
+                </p>
+            </div>
+
+            <!-- Footer Section 2: Services & Quick Links -->
+            <div class="col-span-1 opacity-0 slide-up animation-delay-1">
+                <h3 class="text-lg font-semibold mb-4">My Services</h3>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">Custom Websites</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">E-commerce Solutions</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">Website Maintenance</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">SEO & Consulting</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">Mobile-First Design</a></li>
+                </ul>
+            </div>
+            
+            <!-- Footer Section 3: Contact & Socials -->
+            <div class="col-span-1 opacity-0 slide-up animation-delay-2">
+                <h3 class="text-lg font-semibold mb-4">Get in Touch</h3>
+                <p class="text-sm text-gray-400 mb-2">
+                    Ready to start a project? Let's talk.
+                </p>
+                <a href="contact.html" class="text-sm font-semibold text-accent hover:underline">contact@yourname.com</a>
+                <div class="flex justify-center md:justify-start space-x-6 mt-4">
+                    <a href="https://facebook.com" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Facebook Profile"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Instagram Profile"><i class="fab fa-instagram"></i></a>
+                    <a href="https://bsky.app" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Bluesky Profile"><i class="fab fa-bluesky"></i></a>
+                    <a href="https://github.com" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
+                    <a href="https://fiverr.com" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Fiverr Profile"><i class="fas fa-fist-raised"></i></a>
+                    <a href="https://linkedin.com" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-sm text-gray-400 mt-8 border-t border-gray-700 pt-8 opacity-0 fade-in animation-delay-3">
+            <p>&copy; 2025 Your Name. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // === JavaScript for Mobile Menu, Header, and Animations ===
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbar = document.getElementById('navbar');
+        let lastScrollY = window.scrollY;
+
+        // Toggle mobile menu visibility and hamburger animation
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Hide/Show navbar on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > lastScrollY && window.scrollY > 100) {
+                // Scrolling down
+                navbar.classList.add('navbar-hidden');
+            } else {
+                // Scrolling up or at the top
+                navbar.classList.remove('navbar-hidden');
+            }
+            // Add a solid background if scrolled down, remove it at the top
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+                navbar.classList.remove('navbar-transparent');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+                navbar.classList.add('navbar-transparent');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // Intersection Observer for Section Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-active');
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.slide-up, .fade-in, .staggered-slide-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // === Slideshow Functionality ===
+        function changeSlide(slideshowId, n) {
+            const slideshow = document.getElementById(slideshowId);
+            const items = slideshow.querySelectorAll('.slideshow-item');
+            const dots = slideshow.querySelectorAll('.slideshow-dot');
+            let currentIndex = Array.from(items).findIndex(item => item.classList.contains('active'));
+
+            // Calculate new index
+            let newIndex = (currentIndex + n + items.length) % items.length;
+
+            // Update classes
+            items[currentIndex].classList.remove('active');
+            dots[currentIndex].classList.remove('active');
+            items[newIndex].classList.add('active');
+            dots[newIndex].classList.add('active');
+        }
+
+        function currentSlide(slideshowId, n) {
+            const slideshow = document.getElementById(slideshowId);
+            const items = slideshow.querySelectorAll('.slideshow-item');
+            const dots = slideshow.querySelectorAll('.slideshow-dot');
+            let newIndex = n - 1;
+
+            // Find current active slide
+            const currentIndex = Array.from(items).findIndex(item => item.classList.contains('active'));
+
+            // If a different slide is clicked, update classes
+            if (currentIndex !== newIndex) {
+                items[currentIndex].classList.remove('active');
+                dots[currentIndex].classList.remove('active');
+                items[newIndex].classList.add('active');
+                dots[newIndex].classList.add('active');
+            }
+        }
+        
+        // === New Functionality for "Read More" Toggle ===
+        function toggleDetails(button) {
+            const parentCard = button.closest('.project-card');
+            const collapsibleContent = parentCard.querySelector('.collapsible-content');
+            
+            // Check if the content is currently collapsed (max-height is 0px)
+            if (collapsibleContent.style.maxHeight === '0px' || collapsibleContent.style.maxHeight === '') {
+                // Expand the content by setting max-height to its scrollHeight
+                collapsibleContent.style.maxHeight = collapsibleContent.scrollHeight + 'px';
+                button.textContent = 'See Less';
+            } else {
+                // Collapse the content
+                collapsibleContent.style.maxHeight = '0px';
+                button.textContent = 'Read More';
+            }
+        }
+    </script>
+</body>
+</html>

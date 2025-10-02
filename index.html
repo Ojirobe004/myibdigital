@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development, E-Commerce & Digital Marketing Solutions. IB Digital</title>
+    <!-- Favicon Placeholder -->
+    <link rel="icon" href="Images/header-logo2.ico" type="image/x-icon">
+    <!-- Include Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use the 'Inter' font from Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <!-- Use the 'Poppins' font from Google Fonts for a more unique feel -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Brand Fetch for Icons -->
+     <link rel="stylesheet" href="https://cdn.brandfetch.io/idUY80BjvO/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1754402182439">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F5F5F5;
+            color: #1A2C3D;
+            overflow-x: hidden; /* Prevent horizontal scrolling */
+        }
+        .text-accent { color: #00A896; }
+        .bg-accent { background-color: #00A896; }
+        .bg-primary { background-color: #1A2C3D; }
+        .text-secondary { color: #7B8591; }
+        .bg-background { background-color: #F5F5F5; }
+        .hover\:bg-accent-dark:hover { background-color: #00897A; }
+
+        /* Custom styles for the transparent header */
+        .navbar-transparent {
+            background-color: transparent;
+            transition: background-color 0.3s ease-in-out;
+        }
+        .navbar-scrolled {
+            background-color: #1A2C3D;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transform: translateY(0); /* Ensure it's visible when scrolled up */
+        }
+        .navbar-hidden {
+            transform: translateY(-100%);
+        }
+
+        /* Custom styles for the hamburger menu */
+        .hamburger {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 24px;
+            width: 30px;
+            transition: transform 0.3s ease-in-out;
+        }
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            border-radius: 9999px;
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Styles for the mobile menu overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1A2C3D;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 40;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        .mobile-menu a {
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        /* Slider styles */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+        .slider-wrapper {
+            display: flex;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother transition */
+        }
+        .slider-item {
+            flex: 0 0 100%;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-color: #1A2C3D;
+            min-height: 80vh;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        .slide-up {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideUp 0.8s ease-in-out forwards;
+        }
+        .animation-delay-1 { animation-delay: 0.1s; }
+        .animation-delay-2 { animation-delay: 0.2s; }
+        .animation-delay-3 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="bg-background text-primary">
+
+    <!-- Header & Navigation -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 navbar-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-6 flex justify-between items-center">
+            <!-- Logo Placeholder -->
+             <!-- Logo with correct responsive image classes -->
+            <a href="../index.html" class="z-50 text-white font-bold text-2xl">
+                 <!-- Replace 'path/to/your/logo.png' with your actual logo file path -->
+                 <img src="Images/header-logo2.png" alt="Your Company Logo" class="h-14 w-auto">
+            </a>
+            
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex">
+                <ul class="flex space-x-6 text-white font-medium">
+                    <li><a href="index.html" class="hover:text-accent transition-colors duration-200 hover:underline" style="color: #00A896;">Home</a></li>
+                    <li><a href="about.html" class="hover:text-accent transition-colors duration-200 hover:underline">About Me</a></li>
+                    <li><a href="portfolio.html" class="hover:text-accent transition-colors duration-200 hover:underline">Portfolio</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">Services</a></li>
+                    <li><a href="blog.html" class="hover:text-accent transition-colors duration-200 hover:underline">Blog</a></li>
+                    <li><a href="contact.html" class="hover:text-accent transition-colors duration-200 hover:underline">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Hamburger Menu -->
+            <div id="hamburger" class="md:hidden z-50">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <nav id="mobile-menu" class="mobile-menu">
+        <ul class="text-center">
+            <li><a href="index.html" class="block hover:text-accent-dark transition-colors duration-200">Home</a></li>
+            <li><a href="about.html" class="block hover:text-accent-dark transition-colors duration-200">About Me</a></li>
+            <li><a href="portfolio.html" class="block hover:text-accent-dark transition-colors duration-200">Portfolio</a></li>
+            <li><a href="services.html" class="block hover:text-accent-dark transition-colors duration-200">Services</a></li>
+            <li><a href="blog.html" class="block hover:text-accent-dark transition-colors duration-200">Blog</a></li>
+            <li><a href="contact" class="block hover:text-accent-dark transition-colors duration-200">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Section 1: Full-Width Sliding Banner -->
+    <section class="slider-container">
+        <div id="slider-wrapper" class="slider-wrapper">
+            <!-- Slide 1: Custom Websites -->
+            <div class="slider-item flex items-center justify-center p-8 text-center text-white"
+     style="
+        background: 
+            radial-gradient(circle at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 70%), 
+            url('/Images/custom\ web-banner.png');
+        background-size: cover;
+        background-position: center;">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight drop-shadow-lg">
+                        Custom Websites that Stand Out.
+                    </h1>
+                    <p class="mt-4 text-lg sm:text-xl text-gray-200 drop-shadow-lg">
+                        I build professional, bespoke websites tailored to your unique brand identity.
+                    </p>
+                    <a href="services.html" class="mt-8 inline-block bg-accent text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">View My Services</a>
+                </div>
+            </div>
+            <!-- Slide 2: E-commerce Solutions -->
+         <div class="slider-item flex items-center justify-center p-8 text-center text-white"
+     style="
+        background: 
+            radial-gradient(circle at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 70%), 
+            url('/Images/ecomm-banner.png');
+        background-size: cover;
+        background-position: center;">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight drop-shadow-lg">
+                        E-commerce Solutions for Growth.
+                    </h1>
+                    <p class="mt-4 text-lg sm:text-xl text-gray-200 drop-shadow-lg">
+                        Create a powerful online store that's secure, scalable, and easy to manage.
+                    </p>
+                    <a href="services.html" class="mt-8 inline-block bg-primary text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">View My Services</a>
+                </div>
+            </div>
+            <!-- Slide 3: Web Maintenance -->
+            <div class="slider-item flex items-center justify-center p-8 text-center text-white"
+     style="
+        background: 
+            radial-gradient(circle at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 70%), 
+            url('/Images/digital-mark-web.jpg');
+        background-size: cover;
+        background-position: center;">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight drop-shadow-lg">
+                        Digital Marketing Solutions
+                    </h1>
+                    <p class="mt-4 text-lg sm:text-xl text-gray-200 drop-shadow-lg">
+                        Boost your brand with professional Digital Marketing solutions designed to increase traffic, conversions, and revenue.
+                    </p>
+                    <a href="services.html" class="mt-8 inline-block bg-accent text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">View My Services</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slider Navigation -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex space-x-2 z-10">
+            <button class="w-3 h-3 rounded-full bg-white opacity-50 transition-opacity duration-300 hover:opacity-100 active" data-slide-to="0"></button>
+            <button class="w-3 h-3 rounded-full bg-white opacity-50 transition-opacity duration-300 hover:opacity-100" data-slide-to="1"></button>
+            <button class="w-3 h-3 rounded-full bg-white opacity-50 transition-opacity duration-300 hover:opacity-100" data-slide-to="2"></button>
+        </div>
+
+        <!-- Prev/Next Buttons -->
+        <button id="prev-btn" class="absolute top-1/2 left-4 -translate-y-1/2 text-white text-3xl opacity-50 hover:opacity-100 transition-all duration-300 z-10 hidden md:block" aria-label="Previous Slide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="next-btn" class="absolute top-1/2 right-4 -translate-y-1/2 text-white text-3xl opacity-50 hover:opacity-100 transition-all duration-300 z-10 hidden md:block" aria-label="Next Slide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="max-w-7xl mx-auto p-4 sm:p-8">
+
+        <!-- Section 2: "What I Do" (Services Summary) -->
+        <section class="py-16 overflow-hidden">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 opacity-0 slide-up">What I Do</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Custom Websites -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105 hover:shadow-2xl opacity-0 slide-up animation-delay-1">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="15" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    </div>
+                    <h3 class="mt-4 text-xl font-semibold">Custom Websites</h3>
+                    <p class="mt-2 text-sm text-secondary">I build responsive, unique websites tailored to your brand's identity.</p>
+                </div>
+                <!-- Card 2: E-commerce -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105 hover:shadow-2xl opacity-0 slide-up animation-delay-2">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.5 12.38A2 2 0 0 0 7.5 16H18a2 2 0 0 0 2-2.5L18.5 7H6"></path></svg>
+                    </div>
+                    <h3 class="mt-4 text-xl font-semibold">E-commerce Solutions</h3>
+                    <p class="mt-2 text-sm text-secondary">Secure and scalable online stores that make selling easy for you and buying easy for your customers.</p>
+                </div>
+                <!-- Card 3: Web Maintenance -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105 hover:shadow-2xl opacity-0 slide-up animation-delay-3">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83l-2.83 2.83a2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1.55 1.34V23a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-.41a1.65 1.65 0 0 0-1.55-1.34 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0l-2.83-2.83a2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.34-1.55H1a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h.41a1.65 1.65 0 0 0 1.34-1.55 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83l2.83-2.83a2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33 1.65 1.65 0 0 0 1.55-1.34V1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v.41a1.65 1.65 0 0 0 1.55 1.34 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0l2.83 2.83a2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.34 1.55H23a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-.41a1.65 1.65 0 0 0-1.34 1.55z"></path></svg>
+                    </div>
+                    <h3 class="mt-4 text-xl font-semibold">Website Maintenance</h3>
+                    <p class="mt-2 text-sm text-secondary">Keep your site running smoothly with ongoing updates, security patches, and performance checks.</p>
+                </div>
+            </div>
+            <div class="text-center mt-10 opacity-0 fade-in">
+                <a href="services.html" class="inline-block text-accent font-semibold hover:underline">See All Services &rarr;</a>
+            </div>
+        </section>
+
+        <!-- Section 3: Featured Projects (Placeholder) -->
+        <section class="py-16 overflow-hidden">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 opacity-0 slide-up">My Latest Work</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-2xl opacity-0 slide-up animation-delay-1">
+                    <img src="Images/brand-web-portfolio.png" alt="Project 1 Mockup" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Brand Identity Website</h3>
+                        <p class="mt-2 text-sm text-secondary">A sleek, modern portfolio site for a creative professional.</p>
+                        <div class="mt-4 flex space-x-2 text-sm font-medium">
+                            <span class="bg-background text-primary px-2 py-1 rounded-full">React</span>
+                            <span class="bg-background text-primary px-2 py-1 rounded-full">Tailwind CSS</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 2 -->
+                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-2xl opacity-0 slide-up animation-delay-2">
+                    <img src="Images/maginon-portfolio.png" alt="Project 2 Mockup" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">E-commerce Store</h3>
+                        <p class="mt-2 text-sm text-secondary">A Shopify built store for a German-based technology brand offering an array of affordable yet quality-driven consumer electronics—from drones and cameras to headphones and smart trackers.</p>
+                        <div class="mt-4 flex space-x-2 text-sm font-medium">
+                            <span class="bg-background text-primary px-2 py-1 rounded-full">Shopify</span>
+                            <span class="bg-background text-primary px-2 py-1 rounded-full">Liquid</span>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Project Card 3 -->
+                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-2xl opacity-0 slide-up animation-delay-3">
+                    <img src="Images/exosky-portfolio.png" alt="Project 3 Mockup" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Webpage Presskit For an Indie Game</h3>
+                        <p class="mt-2 text-sm text-secondary">A fast and responsive webpage presskit with a user-friendly CMS and animation.</p>
+                        <div class="mt-4 flex space-x-2 text-sm font-medium">
+                            <span class="bg-background text-primary px-2 py-1 rounded-full">HTML</span>
+                            <span class="bg-background text-primary px-2 py-1 rounded-full">Tailwind CSS</span>
+                            <span class="bg-background text-primary px-2 py-1 rounded-full">JS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-10 opacity-0 fade-in">
+                <a href="portfolio.html" class="inline-block text-accent font-semibold hover:underline">View More Projects &rarr;</a>
+            </div>
+        </section>
+
+        <!-- Section 4: "Ready to Start?" (Final CTA) -->
+        <section class="text-center py-20 rounded-3xl bg-accent text-white my-8 shadow-2xl transition-all duration-300 opacity-0 fade-in hover:scale-[1.01] hover:shadow-xl">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold">Ready to bring your business online?</h2>
+            <p class="mt-4 text-lg text-white max-w-2xl mx-auto px-4">
+                Let's discuss your project and turn your vision into a reality.
+            </p>
+            <div class="mt-8">
+                <a href="contact.html#contact-section" class="bg-white text-accent font-semibold py-3 px-10 rounded-full shadow-lg transition-all duration-300 hover:bg-gray-100 hover:scale-105 hover:shadow-2xl">Let's Talk</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Detailed Footer -->
+    <footer class="bg-primary text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-center sm:text-left">
+            <!-- Footer Section 1: Brand & Bio -->
+            <div class="col-span-1 md:col-span-2 text-center md:text-left">
+                <h3 class="text-2xl font-bold mb-4">IB Digital</h3>
+                <p class="text-sm text-gray-400 max-w-sm mx-auto md:mx-0">
+                    I build powerful, modern websites that help businesses grow and stand out in the digital world.
+                </p>
+            </div>
+
+            <!-- Footer Section 2: Services & Quick Links -->
+            <div class="col-span-1">
+                <h3 class="text-lg font-semibold mb-4">My Services</h3>
+                <ul class="space-y-2 text-sm text-gray-400">
+                   <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">Custom Websites</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">E-commerce Solutions</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">Website Maintenance & Optimisation</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">SEO & Digital Marketing Consulting</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">Indie Game Promotion</a></li>
+                </ul>
+            </div>
+            
+            <!-- Footer Section 3: Contact & Socials -->
+            <div class="col-span-1">
+                <h3 class="text-lg font-semibold mb-4">Get in Touch</h3>
+                <p class="text-sm text-gray-400 mb-2">
+                    Ready to start a project? Let's talk.
+                </p>
+                <a href="#" class="text-sm font-semibold text-accent hover:underline">ojirobeibrahim@gmail.com</a>
+                <div class="flex justify-center md:justify-start space-x-6 mt-4">
+                    <a href="https://www.facebook.com/ib.digital.hq" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Facebook Profile"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/official_ibdigital?igsh=bzBsNXdtdXA4Z3hu" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Instagram Profile"><i class="fab fa-instagram"></i></a>
+                    <!-- <a href="https://bsky.app" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Bluesky Profile"><i class="fab fa-bluesky"></i></a> -->
+                    <!-- <a href="https://github.com" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="GitHub Profile"><i class="fab fa-github"></i></a> -->
+                    <a href="www.linkedin.com/in/ojirobe-ibrahim-8572572b0" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-sm text-gray-400 mt-8 border-t border-gray-700 pt-8">
+            <p>&copy; 2025 IB Digital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // === JavaScript for Mobile Menu, Header, and Animations ===
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbar = document.getElementById('navbar');
+        let lastScrollY = window.scrollY;
+
+        // Toggle mobile menu visibility and hamburger animation
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Hide/Show navbar on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > lastScrollY && window.scrollY > 100) {
+                // Scrolling down
+                navbar.classList.add('navbar-hidden');
+            } else {
+                // Scrolling up or at the top
+                navbar.classList.remove('navbar-hidden');
+            }
+            // Add a solid background if scrolled down, remove it at the top
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+                navbar.classList.remove('navbar-transparent');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+                navbar.classList.add('navbar-transparent');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // Intersection Observer for Section Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.slide-up, .fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // === JavaScript for Image Slider ===
+        const sliderWrapper = document.getElementById('slider-wrapper');
+        const slides = document.querySelectorAll('.slider-item');
+        const navDots = document.querySelectorAll('[data-slide-to]');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        let currentSlide = 0;
+        let slideInterval;
+
+        // Function to update the slider and active navigation dot
+        const goToSlide = (slideIndex) => {
+            sliderWrapper.style.transform = `translateX(-${slideIndex * 100}%)`;
+            navDots.forEach(dot => dot.classList.remove('active', 'opacity-100'));
+            navDots[slideIndex].classList.add('active', 'opacity-100');
+            currentSlide = slideIndex;
+        };
+
+        // Function to go to the next slide
+        const nextSlide = () => {
+            const nextIndex = (currentSlide + 1) % slides.length;
+            goToSlide(nextIndex);
+        };
+
+        // Function to go to the previous slide
+        const prevSlide = () => {
+            const prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+            goToSlide(prevIndex);
+        };
+
+        // Add event listeners for navigation buttons
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            clearInterval(slideInterval); // Reset interval on manual interaction
+            startAutoSlide();
+        });
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            clearInterval(slideInterval); // Reset interval on manual interaction
+            startAutoSlide();
+        });
+
+        // Add event listeners for navigation dots
+        navDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                goToSlide(index);
+                clearInterval(slideInterval); // Reset interval on manual interaction
+                startAutoSlide();
+            });
+        });
+
+        // Start the automatic slide show
+        const startAutoSlide = () => {
+            slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+        };
+        
+        // Start the slider on page load
+        window.onload = startAutoSlide;
+    </script>
+</body>
+</html>

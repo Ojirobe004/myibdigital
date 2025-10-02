@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact IB Digital - Start Your Web & Digital Marketing Project Today. IB Digital</title>
+    <!-- Favicon Placeholder -->
+    <link rel="icon" href="Images/header-logo2.ico" type="image/x-icon">
+    <!-- Include Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use the 'Poppins' font from Google Fonts for a more unique feel -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F5F5F5;
+            color: #1A2C3D;
+            overflow-x: hidden; /* Prevent horizontal scrolling */
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .text-accent { color: #00A896; }
+        .bg-accent { background-color: #00A896; }
+        .bg-primary { background-color: #1A2C3D; }
+        .text-secondary { color: #7B8591; }
+        .bg-background { background-color: #F5F5F5; }
+        .hover\:bg-accent-dark:hover { background-color: #00897A; }
+
+        /* Custom styles for the transparent header */
+        .navbar-transparent {
+            background-color: transparent;
+            transition: background-color 0.3s ease-in-out;
+        }
+        .navbar-scrolled {
+            background-color: #1A2C3D;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transform: translateY(0); /* Ensure it's visible when scrolled up */
+        }
+        .navbar-hidden {
+            transform: translateY(-100%);
+        }
+
+        /* Custom styles for the hamburger menu */
+        .hamburger {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 24px;
+            width: 30px;
+            transition: transform 0.3s ease-in-out;
+        }
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            border-radius: 9999px;
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Styles for the mobile menu overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1A2C3D;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 40;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        .mobile-menu a {
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        .slide-up {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideUp 0.8s ease-in-out forwards;
+        }
+        .staggered-slide-in {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            animation: slideInAndScale 0.8s ease-out forwards;
+        }
+        @keyframes slideInAndScale {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .animation-delay-1 { animation-delay: 0.1s; }
+        .animation-delay-2 { animation-delay: 0.2s; }
+        .animation-delay-3 { animation-delay: 0.3s; }
+        .animation-delay-4 { animation-delay: 0.4s; }
+        .animation-delay-5 { animation-delay: 0.5s; }
+        .animation-delay-6 { animation-delay: 0.6s; }
+        .animation-delay-7 { animation-delay: 0.7s; }
+        .animation-delay-8 { animation-delay: 0.8s; }
+
+        /* HERO BANNER STYLES */
+        .hero-banner {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-banner-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* Mobile-first: Set the mobile image here */
+            background-image: url('/Images/contact us.jpg');
+        }
+
+        /* Media query for desktop */
+        @media (min-width: 768px) {
+            .hero-banner-bg {
+                /* Desktop: Set the desktop image for larger screens */
+                background-image: 
+            radial-gradient(circle at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 70%), 
+            url('/Images/contact\ us.jpg');
+            }
+        }
+        
+        .hero-banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* Optional overlay for text readability */
+        }
+    </style>
+</head>
+<body class="bg-background text-primary">
+
+    <!-- Header & Navigation -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 navbar-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-6 flex justify-between items-center">
+            <!-- Corrected: Removed the nested anchor tag. Now the logo is a direct child of the flex container. -->
+            <a href="index.html" class="z-50">
+                <!-- UPDATED: Increased the logo size from h-12 to h-16 -->
+                <img src="/Images/header-logo2.png" alt="Your Logo" class="h-16 w-auto">
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex">
+                <ul class="flex space-x-6 text-white font-medium">
+                    <li><a href="index.html" class="hover:text-accent transition-colors duration-200 hover:underline">Home</a></li>
+                    <li><a href="about.html" class="hover:text-accent transition-colors duration-200 hover:underline">About Me</a></li>
+                    <li><a href="portfolio.html" class="hover:text-accent transition-colors duration-200 hover:underline">Portfolio</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">Services</a></li>
+                    <li><a href="blog.html" class="hover:text-accent transition-colors duration-200 hover:underline">Blog</a></li>
+                    <li><a href="contact.html" class="text-accent hover:text-accent transition-colors duration-200 hover:underline">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Hamburger Menu -->
+            <div id="hamburger" class="md:hidden z-50">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <nav id="mobile-menu" class="mobile-menu">
+        <ul class="text-center">
+            <li><a href="index.html" class="block hover:text-accent-dark transition-colors duration-200">Home</a></li>
+            <li><a href="about.html" class="block hover:text-accent-dark transition-colors duration-200">About Me</a></li>
+            <li><a href="portfolio.html" class="block hover:text-accent-dark transition-colors duration-200">Portfolio</a></li>
+            <li><a href="services.html" class="block hover:text-accent-dark transition-colors duration-200">Services</a></li>
+            <li><a href="blog.html" class="block hover:text-accent-dark transition-colors duration-200">Blog</a></li>
+            <li><a href="contact.html" class="block hover:text-accent-dark transition-colors duration-200">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Section 1: Contact Hero (Full Width) -->
+    <!-- UPDATED: Added min-h classes and flex utilities to make the banner taller and center the content -->
+    <section class="hero-banner relative text-white text-center min-h-[60vh] md:min-h-[80vh] flex flex-col items-center justify-center overflow-hidden shadow-2xl">
+        <!-- Background Banner -->
+        <div class="hero-banner-bg"></div>
+        <div class="hero-banner-overlay"></div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-8">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight px-4 opacity-0 slide-up animation-delay-1">
+                Get in Touch
+            </h1>
+            <p class="mt-4 text-lg sm:text-xl text-[#F5F5F5] max-w-2xl mx-auto px-4 opacity-0 slide-up animation-delay-2">
+                I'd love to hear from you. Send me a message, and I'll get back to you as soon as possible.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 2: Contact Form & Info -->
+    <div class="max-w-7xl mx-auto p-4 sm:p-8" id="contact-section">
+        <section class="py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+                <!-- Contact Form -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-200 staggered-slide-in animation-delay-1">
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-6">Send Me a Message</h2>
+                    <!-- Netlify Forms requires a data-netlify attribute and a hidden input for form name -->
+                    <!-- We'll use a new form name for this AJAX version -->
+                    <form id="contact-form" name="contact" method="POST" data-netlify="true" class="space-y-6" netlify>
+                        <input type="hidden" name="form-name" value="contact" />
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your Name" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent transition-colors duration-200">
+                            <span id="name-error" class="text-sm font-medium text-red-500 mt-1 hidden"></span>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent transition-colors duration-200">
+                            <span id="email-error" class="text-sm font-medium text-red-500 mt-1 hidden"></span>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Project Inquiry, Collaboration, etc." required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent transition-colors duration-200">
+                            <span id="subject-error" class="text-sm font-medium text-red-500 mt-1 hidden"></span>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="6" placeholder="Tell me about your project or inquiry..." required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent transition-colors duration-200 resize-none"></textarea>
+                            <span id="message-error" class="text-sm font-medium text-red-500 mt-1 hidden"></span>
+                        </div>
+                        <button type="submit" class="w-full bg-accent text-white font-semibold py-4 rounded-xl shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                            Send Message
+                        </button>
+                    </form>
+                    
+                    <!-- Custom styled message box for success or error -->
+                    <div id="form-message-box" class="hidden mt-6 p-4 rounded-xl text-center transition-all duration-300 scale-95 opacity-0">
+                        <div class="flex flex-col items-center justify-center space-y-3">
+                            <svg id="form-icon" class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <p id="form-message" class="text-base font-semibold"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Details & Socials -->
+                <div class="bg-primary text-white p-8 rounded-3xl shadow-xl flex flex-col justify-between staggered-slide-in animation-delay-2">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-6">Contact Details</h2>
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            You can also reach out to me directly through my email or connect with me on social media. I'm always ready to start a conversation.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-envelope text-accent text-2xl"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-200">Email Address</h4>
+                                    <a href="mailto:ojirobeibrahim@gmail.com" class="text-gray-400 hover:text-accent transition-colors duration-200">ojirobeibrahim@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fab fa-whatsapp text-accent text-2xl"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-200">Whatsapp</h4>
+                                    <a href="wa.link/gaiz26" class="text-gray-400 hover:text-accent transition-colors duration-200">+234 916 403 9781</a>
+                                </div>
+                            </div>
+                            <!-- <div class="flex items-center space-x-4">
+                                <i class="fas fa-map-marker-alt text-accent text-2xl"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-200">Location</h4>
+                                    <p class="text-gray-400">123 Your Street, City, State, 12345</p>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-xl font-semibold mb-4">Connect with Me</h4>
+                        <div class="flex justify-center md:justify-start space-x-6">
+                            <a href="https://www.facebook.com/ib.digital.hq" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Facebook Profile"><i class="fab fa-facebook-f text-3xl"></i></a>
+                            <a href="https://www.instagram.com/official_ibdigital?igsh=bzBsNXdtdXA4Z3hu" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Instagram Profile"><i class="fab fa-instagram text-3xl"></i></a>
+                            <!-- <a href="https://bsky.app" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Bluesky Profile"><i class="fab fa-bluesky text-3xl"></i></a> -->
+                            <!-- <a href="https://github.com" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="GitHub Profile"><i class="fab fa-github text-3xl"></i></a> -->
+                            <a href="www.linkedin.com/in/ojirobe-ibrahim-8572572b0" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="LinkedIn Profile"><i class="fab fa-linkedin-in text-3xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Detailed Footer -->
+    <footer class="bg-primary text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-center sm:text-left">
+            <!-- Footer Section 1: Brand & Bio -->
+            <div class="col-span-1 md:col-span-2 text-center md:text-left opacity-0 slide-up">
+                <h3 class="text-2xl font-bold mb-4">IB Digital</h3>
+                <p class="text-sm text-gray-400 max-w-sm mx-auto md:mx-0">
+                    I build powerful, modern websites that help businesses grow and stand out in the digital world.
+                </p>
+            </div>
+
+            <!-- Footer Section 2: Services & Quick Links -->
+            <div class="col-span-1 opacity-0 slide-up animation-delay-1">
+                <h3 class="text-lg font-semibold mb-4">My Services</h3>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">Custom Websites</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">E-commerce Solutions</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">Website Maintenance & Optimisation</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">SEO & Digital Marketing Consulting</a></li>
+                    <li><a href="services.html" class="hover:text-accent transition-colors duration-200 hover:underline">Inide Game Promotion</a></li>
+            </div>
+            
+            <!-- Footer Section 3: Contact & Socials -->
+            <div class="col-span-1 opacity-0 slide-up animation-delay-2">
+                <h3 class="text-lg font-semibold mb-4">Get in Touch</h3>
+                <p class="text-sm text-gray-400 mb-2">
+                    Ready to start a project? Let's talk.
+                </p>
+                <a href="mailto:ojirobeibrahim@gmail.com" class="text-sm font-semibold text-accent hover:underline">ojirobeibrahim@gmail.com</a>
+                <div class="flex justify-center md:justify-start space-x-6 mt-4">
+                    <a href="https://www.facebook.com/ib.digital.hq" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Facebook Profile"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/official_ibdigital?igsh=bzBsNXdtdXA4Z3hu" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Instagram Profile"><i class="fab fa-instagram"></i></a>
+                    <!-- <a href="https://bsky.app" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="Bluesky Profile"><i class="fab fa-bluesky"></i></a> -->
+                    <!-- <a href="https://github.com" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="GitHub Profile"><i class="fab fa-github"></i></a> -->
+                    <a href="www.linkedin.com/in/ojirobe-ibrahim-8572572b0" class="text-gray-400 hover:text-accent transition-colors duration-200" aria-label="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-sm text-gray-400 mt-8 border-t border-gray-700 pt-8 opacity-0 fade-in animation-delay-3">
+            <p>&copy; 2025 IB Digital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // === JavaScript for Mobile Menu, Header, and Animations ===
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbar = document.getElementById('navbar');
+        let lastScrollY = window.scrollY;
+
+        // Toggle mobile menu visibility and hamburger animation
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Hide/Show navbar on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > lastScrollY && window.scrollY > 100) {
+                // Scrolling down
+                navbar.classList.add('navbar-hidden');
+            } else {
+                // Scrolling up or at the top
+                navbar.classList.remove('navbar-hidden');
+            }
+            // Add a solid background if scrolled down, remove it at the top
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+                navbar.classList.remove('navbar-transparent');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+                navbar.classList.add('navbar-transparent');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // Intersection Observer for Section Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-active');
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.slide-up, .fade-in, .staggered-slide-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Helper function to show a styled error message
+        function showError(inputElement, message) {
+            const errorElement = document.getElementById(`${inputElement.id}-error`);
+            inputElement.classList.add('border-red-500', 'focus:ring-red-500');
+            inputElement.classList.remove('border-gray-300', 'focus:ring-accent');
+            errorElement.textContent = message;
+            errorElement.classList.remove('hidden');
+        }
+
+        // Helper function to clear error styles
+        function clearError(inputElement) {
+            const errorElement = document.getElementById(`${inputElement.id}-error`);
+            inputElement.classList.remove('border-red-500', 'focus:ring-red-500');
+            inputElement.classList.add('border-gray-300', 'focus:ring-accent');
+            errorElement.classList.add('hidden');
+            errorElement.textContent = '';
+        }
+
+        // Custom validation function
+        function validateForm() {
+            let isValid = true;
+            const form = document.getElementById('contact-form');
+            const fields = ['name', 'email', 'subject', 'message'];
+
+            // Clear all errors on validation attempt
+            fields.forEach(field => {
+                clearError(form.elements[field]);
+            });
+
+            // Validate each field
+            fields.forEach(field => {
+                const input = form.elements[field];
+                
+                // Check if the field is empty
+                if (input.value.trim() === '') {
+                    showError(input, 'Oops! Looks like you forgot to fill this one in.');
+                    isValid = false;
+                }
+            });
+
+            // Validate email format
+            const emailInput = form.elements['email'];
+            const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            if (emailInput.value.trim() !== '' && !emailRegex.test(emailInput.value.trim())) {
+                showError(emailInput, 'Uh oh! That email format seems a little off. Can you double-check it?');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Add event listeners to clear errors as the user types
+        document.getElementById('contact-form').addEventListener('input', (event) => {
+            if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') {
+                clearError(event.target);
+            }
+        });
+
+        // === Form Submission (AJAX with custom message) ===
+        document.getElementById('contact-form').addEventListener('submit', async function(event) {
+            // Prevent the default form submission (page reload)
+            event.preventDefault();
+
+            // Run client-side validation first
+            if (!validateForm()) {
+                return; // Stop if validation fails
+            }
+
+            const form = event.target;
+            const formData = new FormData(form);
+            const formMessageContainer = document.getElementById('form-message-box');
+            const formMessage = document.getElementById('form-message');
+            const formIcon = document.getElementById('form-icon');
+            const submitButton = form.querySelector('button[type="submit"]');
+
+            // Show a loading state
+            submitButton.textContent = 'Sending...';
+            submitButton.disabled = true;
+
+            try {
+                // Submit the form data to Netlify's endpoint
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(formData).toString()
+                });
+
+                if (response.ok) {
+                    // Success!
+                    formMessageContainer.classList.remove('bg-red-100', 'text-red-700', 'hidden', 'scale-95', 'opacity-0');
+                    formMessageContainer.classList.add('bg-green-100', 'text-green-700', 'flex', 'flex-col', 'items-center', 'justify-center', 'space-y-3', 'scale-100', 'opacity-100');
+                    formIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>`;
+                    formIcon.classList.remove('text-red-500');
+                    formIcon.classList.add('text-green-500');
+                    formMessage.textContent = 'Thank you! Your message has been sent successfully. I will get back to you shortly.';
+                    form.reset(); // Clear form fields
+                } else {
+                    // Error
+                    formMessageContainer.classList.remove('bg-green-100', 'text-green-700', 'hidden', 'scale-95', 'opacity-0');
+                    formMessageContainer.classList.add('bg-red-100', 'text-red-700', 'flex', 'flex-col', 'items-center', 'justify-center', 'space-y-3', 'scale-100', 'opacity-100');
+                    formIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>`;
+                    formIcon.classList.remove('text-green-500');
+                    formIcon.classList.add('text-red-500');
+                    formMessage.textContent = 'Oops! Something went wrong. Please try again.';
+                }
+            } catch (error) {
+                // Catch network errors
+                formMessageContainer.classList.remove('bg-green-100', 'text-green-700', 'hidden', 'scale-95', 'opacity-0');
+                formMessageContainer.classList.add('bg-red-100', 'text-red-700', 'flex', 'flex-col', 'items-center', 'justify-center', 'space-y-3', 'scale-100', 'opacity-100');
+                formIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>`;
+                formIcon.classList.remove('text-green-500');
+                formIcon.classList.add('text-red-500');
+                formMessage.textContent = 'Network error. Please check your connection and try again.';
+                console.error('Submission error:', error);
+            } finally {
+                // Reset the button state
+                submitButton.textContent = 'Send Message';
+                submitButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
